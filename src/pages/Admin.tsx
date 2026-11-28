@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/useAuth';
 import { useData, Product } from '../context/DataContext';
 import { Edit, Trash2, Star } from 'lucide-react';
+import Seo from '../components/Seo';
 
 interface ProductFormType {
   name: string;
@@ -27,7 +28,8 @@ const Admin = () => {
     deleteLead,
   } = useData();
 
-  const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+  const [adminKeyInput, setAdminKeyInput] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
   const [activeTab, setActiveTab] = useState<'products' | 'reviews' | 'leads'>('products');
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
 
@@ -56,13 +58,13 @@ const Admin = () => {
     setEditingProductId(null);
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (login(loginForm.username, loginForm.password)) {
-      setLoginForm({ username: '', password: '' });
-    } else {
-      alert('Invalid credentials');
-    }
+    setLoggingIn(true);
+    const ok = await login(adminKeyInput);
+    setLoggingIn(false);
+    setAdminKeyInput('');
+    if (!ok) alert('Invalid admin key, or the server is unreachable.');
   };
 
   const handleProductSubmit = async (e: React.FormEvent) => {
@@ -117,36 +119,39 @@ const Admin = () => {
 
   // 💡 This ensures the logout button always logs out, clears session/local if needed.
   const handleLogout = () => {
-    // Remove any persistent login if you use it
-    window.localStorage.removeItem('isAuthenticated');
-    window.sessionStorage.removeItem('isAuthenticated');
     logout();
   };
+
+  const noIndex = (
+    <Seo
+      title="Admin | Ganga Electrical & Hardwares"
+      description="Admin area for Ganga Electrical & Hardwares staff. Not for public use."
+      path="/admin"
+      noindex
+    />
+  );
 
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        {noIndex}
         <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
           <h2 className="text-xl font-bold mb-4">Admin Login</h2>
           <form onSubmit={handleLogin} className="space-y-4">
+            <label htmlFor="admin-key" className="block text-sm font-medium text-gray-700">
+              Admin key
+            </label>
             <input
-              type="text"
-              placeholder="Username"
-              value={loginForm.username}
-              onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })}
-              className="w-full border p-2 rounded"
-              required
-            />
-            <input
+              id="admin-key"
               type="password"
-              placeholder="Password"
-              value={loginForm.password}
-              onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+              autoComplete="current-password"
+              value={adminKeyInput}
+              onChange={(e) => setAdminKeyInput(e.target.value)}
               className="w-full border p-2 rounded"
               required
             />
-            <button type="submit" className="w-full bg-primary text-white p-2 rounded">
-              Login
+            <button type="submit" disabled={loggingIn} className="w-full bg-primary text-white p-2 rounded disabled:opacity-60">
+              {loggingIn ? 'Checking…' : 'Login'}
             </button>
           </form>
         </div>
@@ -156,6 +161,7 @@ const Admin = () => {
 
   return (
     <div className="min-h-screen bg-cream pt-24 pb-16 px-6">
+      {noIndex}
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold">Admin Dashboard</h1>

@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
+import { useAuth } from './useAuth';
 
 // ---------------------- Interfaces ----------------------
 
@@ -64,7 +66,16 @@ interface DataProviderProps {
   children: ReactNode;
 }
 
-const BASE_URL = 'https://gangapumps-full-stack-business-website.onrender.com/api';
+const BASE_URL = API_BASE_URL;
+
+const slugify = (s: string) =>
+  s
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
 
 
 // ---------------------- Provider ----------------------
@@ -74,62 +85,52 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
 
+  const { adminKey } = useAuth();
+  const adminHeaders = () => ({ headers: { 'x-admin-key': adminKey ?? '' } });
+
+  // Public data only. Products and reviews load independently so one failure doesn't blank the other.
   const fetchAll = async () => {
-    try {
-      console.log('🔄 Fetching all data from backend...');
-      const [productRes, reviewRes, leadRes] = await Promise.all([
-        axios.get(`${BASE_URL}/products`),
-        axios.get(`${BASE_URL}/reviews`),
-        axios.get(`${BASE_URL}/leads`)
-      ]);
+    const [productRes, reviewRes] = await Promise.allSettled([
+      axios.get(`${BASE_URL}/products`),
+      axios.get(`${BASE_URL}/reviews`),
+    ]);
 
-      // Create SEO-friendly slugs for products (client-side). Use only the slugified product name.
-      const slugify = (s: string) =>
-        s
-          .toString()
-          .toLowerCase()
-          .trim()
-          .replace(/[^a-z0-9\s-]/g, '')
-          .replace(/\s+/g, '-')
-          .replace(/-+/g, '-');
+    if (productRes.status === 'fulfilled' && Array.isArray(productRes.value.data)) {
+      const rawProducts: Product[] = productRes.value.data;
+      setProducts(rawProducts.map((p) => ({ ...p, slug: p.name ? slugify(p.name) : p._id })));
+    } else if (productRes.status === 'rejected') {
+      console.error('Failed to load products', productRes.reason);
+    }
 
-      const rawProducts: Product[] = productRes.data;
-      const productsWithSlugs = rawProducts.map((p) => ({
-        ...p,
-        slug: p.name ? slugify(p.name) : p._id,
-      }));
-
-      setProducts(productsWithSlugs);
-      setReviews(reviewRes.data);
-      setLeads(leadRes.data);
-
-      console.log('✅ Data fetched:', {
-        products: productRes.data.length,
-        reviews: reviewRes.data.length,
-        leads: leadRes.data.length
-      });
-    } catch (err) {
-      console.error('❌ Error fetching data:', err);
+    if (reviewRes.status === 'fulfilled' && Array.isArray(reviewRes.value.data)) {
+      setReviews(reviewRes.value.data);
+    } else if (reviewRes.status === 'rejected') {
+      console.error('Failed to load reviews', reviewRes.reason);
     }
   };
 
+  // Public pages use the catalogue files and Google reviews, so the backend is only
+  // contacted from the admin area (no failed requests for visitors while it is offline).
   useEffect(() => {
-    fetchAll();
-  }, []);
+    if (adminKey) fetchAll();
+  }, [adminKey]);
+
+  // Leads contain customer contact details: only fetched for a verified admin.
+  useEffect(() => {
+    if (!adminKey) {
+      setLeads([]);
+      return;
+    }
+    axios
+      .get(`${BASE_URL}/leads`, { headers: { 'x-admin-key': adminKey } })
+      .then((res) => setLeads(Array.isArray(res.data) ? res.data : []))
+      .catch((err) => console.error('Failed to load leads', err));
+  }, [adminKey]);
 
   // ---------------------- Product Methods ----------------------
 
   const addProduct = async (product: Omit<Product, '_id'>) => {
-    const res = await axios.post(`${BASE_URL}/products`, product);
-    // Make slug for the newly added product (use only slugified name)
-    const slugify = (s: string) =>
-      s
-        .toString()
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9\s-]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-');
+    const res = await axios.post(`${BASE_URL}/products`, product, adminHeaders());
 
     const created = res.data as Product;
     const slug = created.name ? slugify(created.name) : created._id;
@@ -137,22 +138,14 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
   };
 
   const updateProduct = async (id: string, product: Omit<Product, '_id'>) => {
-    const res = await axios.put(`${BASE_URL}/products/${id}`, product);
+    const res = await axios.put(`${BASE_URL}/products/${id}`, product, adminHeaders());
     const updated = res.data as Product;
-    const slugify = (s: string) =>
-      s
-        .toString()
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9\s-]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-');
     const slug = updated.name ? slugify(updated.name) : updated._id;
     setProducts(prev => prev.map(p => (p._id === id ? { ...updated, slug } : p)));
   };
 
   const deleteProduct = async (id: string) => {
-    await axios.delete(`${BASE_URL}/products/${id}`);
+    await axios.delete(`${BASE_URL}/products/${id}`, adminHeaders());
     setProducts(prev => prev.filter(p => p._id !== id));
   };
 
@@ -164,19 +157,18 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
   };
 
   const deleteReview = async (id: string) => {
-    await axios.delete(`${BASE_URL}/reviews/${id}`);
+    await axios.delete(`${BASE_URL}/reviews/${id}`, adminHeaders());
     setReviews(prev => prev.filter(r => r._id !== id));
   };
 
   // ---------------------- Lead Methods (Backend Connected) ----------------------
 
   const addLead = async (lead: Omit<Lead, '_id' | 'createdAt'>) => {
-    const res = await axios.post(`${BASE_URL}/leads`, lead);
-    setLeads(prev => [res.data, ...prev]);
+    await axios.post(`${BASE_URL}/leads`, lead);
   };
 
   const deleteLead = async (id: string) => {
-    await axios.delete(`${BASE_URL}/leads/${id}`);
+    await axios.delete(`${BASE_URL}/leads/${id}`, adminHeaders());
     setLeads(prev => prev.filter(l => l._id !== id));
   };
 

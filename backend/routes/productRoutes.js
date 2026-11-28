@@ -1,15 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const {
-  getProducts,
-  createProduct,
-  updateProduct,
-  deleteProduct
-} = require('../controllers/productController');
+const requireAdmin = require('../middleware/requireAdmin');
+const { getProducts, createProduct, updateProduct, deleteProduct } = require('../controllers/productController');
 
-router.get('/', getProducts);        // GET /api/products
-router.post('/', createProduct);     // POST /api/products
-router.put('/:id', updateProduct);   // PUT /api/products/:id
-router.delete('/:id', deleteProduct); // DELETE /api/products/:id
+router.get('/', getProducts);                         // public
+router.post('/', requireAdmin, createProduct);        // admin only
+router.put('/:id', requireAdmin, updateProduct);      // admin only
+router.delete('/:id', requireAdmin, deleteProduct);   // admin only
 
 module.exports = router;

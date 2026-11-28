@@ -1,8 +1,19 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, ShoppingBag } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
+import { BUSINESS, GOOGLE_PROFILE, localBusinessSchema, webPageSchema } from '../data/business';
+import Seo, { breadcrumbSchema, faqSchema } from '../components/Seo';
+
+const CONTACT_FAQS = [
+  { q: 'What should I tell you when I call?', a: 'Number of floors, building dimensions, number of bathrooms, pipe size, and bath fittings: body jets, shower panels, shower size and ceiling showers. With these we can select the right Grundfos pump on the call.' },
+  { q: 'Can I order without visiting the shop?', a: 'Yes. Pump selection is done by phone or WhatsApp. Once you confirm and pay, we deliver to your site anywhere in Karnataka; delivery charges depend on the location.' },
+  { q: 'When are you open?', a: 'Tuesday to Saturday, 9:00 AM to 7:30 PM. We are closed on Sunday and Monday; WhatsApp messages sent then are answered on Tuesday.' },
+  { q: 'Where exactly is the shop?', a: 'At 57/6, opposite N.P.K, Sajjepalya, on Magadi Road, Bengaluru 560091. Use the Google Maps link on this page for directions.' },
+  { q: 'Do you give prices on the phone?', a: 'Yes. As an authorised Grundfos dealer and distributor we quote our best distributor price once the right model is selected.' },
+];
+
+const contactPageSchema = webPageSchema('ContactPage', '/contact', 'Contact Ganga Pumps', 'Phone, WhatsApp, address and hours of Ganga Electrical & Hardwares, Bengaluru.');
 
 const Contact = () => {
   const { addLead } = useData();
@@ -35,12 +46,26 @@ const Contact = () => {
       setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (err) {
       console.error('Error submitting estimate:', err);
-      alert('Something went wrong. Please try again.');
+      // Never lose the enquiry: hand it to WhatsApp with the details pre-filled
+      const text = `Estimate request
+Name: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+Message: ${formData.message}`;
+      if (window.confirm('We could not submit the form right now. Send your request on WhatsApp instead?')) {
+        window.open(`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      }
     }
   };
 
   return (
     <div className="min-h-screen bg-dark pt-40 pb-16 relative overflow-hidden">
+      <Seo
+        title="Contact Ganga Pumps | Grundfos Dealer, Bengaluru"
+        description="Call or WhatsApp +91 98455 53322, or visit 57/6 Sajjepalya, Magadi Road, Bengaluru 560091, for Grundfos pump selection, best price and Karnataka delivery."
+        path="/contact"
+        schema={[localBusinessSchema(), contactPageSchema, breadcrumbSchema([{ name: 'Contact', path: '/contact' }]), faqSchema(CONTACT_FAQS)]}
+      />
       <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -55,10 +80,12 @@ const Contact = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className="font-playfair text-3xl sm:text-4xl font-bold text-white mb-4">
-            Begin Your Consultation
+            Contact Ganga Electrical &amp; Hardwares
           </h1>
-          <p className="font-inter text-white text-base sm:text-lg max-w-2xl mx-auto">
-            Expert advice. <span className="text-accent font-semibold">Quality hardware</span>. Delivered right.
+          <p className="speakable font-inter text-white text-base sm:text-lg max-w-3xl mx-auto">
+            Call or WhatsApp <a href="tel:+919845553322" className="text-accent font-semibold">+91 98455 53322</a>, Tuesday to
+            Saturday 9:00 AM to 7:30 PM, or visit us at 57/6, Opp N.P.K, Sajjepalya, Magadi Road, Bengaluru 560091. We
+            select the right Grundfos pump with you, give our best distributor price and deliver anywhere in Karnataka.
           </p>
         </div>
 
@@ -74,6 +101,7 @@ const Contact = () => {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Your Name"
+                aria-label="Your Name"
                 required
                 className="w-full px-4 py-3 border border-gray-200 bg-white/90 rounded-md font-inter text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-primary"
               />
@@ -83,6 +111,7 @@ const Contact = () => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Email Address"
+                aria-label="Email Address"
                 
                 className="w-full px-4 py-3 border border-gray-200 bg-white/90 rounded-md font-inter text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-primary"
               />
@@ -92,6 +121,7 @@ const Contact = () => {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="Phone Number"
+                aria-label="Phone Number"
                 required
                 className="w-full px-4 py-3 border border-gray-200 bg-white/90 rounded-md font-inter text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-primary"
               />
@@ -100,6 +130,7 @@ const Contact = () => {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Your Message"
+                aria-label="Your Message"
                 className="w-full md:col-span-2 px-4 py-3 border border-gray-200 bg-white/90 rounded-md font-inter text-sm sm:text-base h-32 resize-none focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
@@ -112,99 +143,48 @@ const Contact = () => {
           </form>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="relative bg-white/90 rounded-3xl shadow-[0_15px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)] transition-shadow duration-300 p-6 sm:p-10 mb-12 text-center flex flex-col items-center justify-center overflow-hidden"
-        >
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '60%',
-              height: '100%',
-              background: 'radial-gradient(circle at left center, rgba(39, 84, 138, 0.5), transparent 70%)',
-              zIndex: 0,
-              filter: 'blur(70px)',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              right: 0,
-              width: '60%',
-              height: '100%',
-              background: 'radial-gradient(circle at right center, rgba(255, 140, 0, 0.5), transparent 70%)',
-              zIndex: 0,
-              filter: 'blur(70px)',
-            }}
-          />
-          <h2 className="text-2xl sm:text-3xl font-playfair font-bold text-dark mb-4 flex items-center gap-2 justify-center z-10">
-            <ShoppingBag size={24} className="sm:size-28 text-accent" />
-            Explore Our Range
-          </h2>
-          <p className="font-inter text-gray-800 text-base sm:text-lg mb-4 flex items-center gap-2 justify-center z-10 text-center sm:text-left">
-            <span className="block sm:inline">Get <span className="text-primary font-semibold">top quality</span> products from <span className="text-primary font-semibold">trusted brands</span></span>
+        <section aria-labelledby="contact-faq" className="bg-white/90 rounded-3xl shadow-[0_15px_30px_rgba(0,0,0,0.4)] p-6 sm:p-10 mb-12 font-inter text-dark">
+          <h2 id="contact-faq" className="font-playfair text-2xl sm:text-3xl font-bold">Before you call</h2>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {CONTACT_FAQS.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-semibold text-lg">{f.q}</h3>
+                <p className="text-gray-700 mt-1 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6">
+            <Link to="/pump-selection" className="text-primary font-semibold underline">Use the pump selection form</Link>
+            {' · '}
+            <Link to="/products" className="text-primary font-semibold underline">Browse all Grundfos products</Link>
           </p>
-          <span className="inline-block bg-accent text-white text-xs sm:text-sm font-semibold px-3 py-1 rounded-full animate-pulse mb-6 z-10">
-            Handpicked & Bestsellers
-          </span>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="z-10"
-          >
-            <Link
-              to="/products"
-              className="rounded-md px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-lg font-inter font-semibold"
-              style={{
-                backgroundColor: '#27548A',
-                color: '#FFFFFF',
-                boxShadow: '0 0 20px rgba(39, 84, 138, 0.6)',
-                textAlign: 'center',
-                transition: 'transform 0.3s ease',
-                display: 'inline-block',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-            >
-              View Products →
-            </Link>
-          </motion.div>
-        </motion.div>
+        </section>
 
         <div className="bg-white/90 rounded-3xl shadow-[0_15px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)] transition-shadow duration-300 p-6 sm:p-8">
-          <h3 className="font-playfair text-xl sm:text-2xl font-bold text-dark mb-8 text-center">
-            Get in Touch
-          </h3>
+          <h2 className="font-playfair text-xl sm:text-2xl font-bold text-dark mb-8 text-center">
+            Phone, address and hours
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 text-sm sm:text-lg font-inter text-gray-700">
             <div className="space-y-6">
               <div className="flex items-start">
                 <Phone size={24} className="text-accent mr-4 mt-1" />
                 <div>
-                  <h4 className="font-semibold text-dark mb-1">Phone</h4>
-                  <p>+91 9986082495</p>
-                    
-                 <p> +919980682495</p>
-                  
+                  <h3 className="font-semibold text-dark mb-1">Phone</h3>
+ <p><a href="tel:+919845553322" className="hover:text-accent">+91 98455 53322</a> (call or WhatsApp)</p>
                 </div>
               </div>
               <div className="flex items-start">
                 <MapPin size={24} className="text-accent mr-4 mt-1" />
                 <div>
-                  <h4 className="font-semibold text-dark mb-1">Address</h4>
+                  <h3 className="font-semibold text-dark mb-1">Address</h3>
                   <p>
-                    57/6, Opp N.P.K, Sajjepalya, Bangalore<br />
-                    Magadi Road-560091,<br />
-                    Bangalore<br />
-                    India
+                    57/6, Opp N.P.K, Sajjepalya,<br />
+                    Magadi Road, Bengaluru,<br />
+                    Karnataka 560091, India
                   </p>
+                  <a href={GOOGLE_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline text-base">
+                    Get directions on Google Maps
+                  </a>
                 </div>
               </div>
             </div>
@@ -213,18 +193,17 @@ const Contact = () => {
               <div className="flex items-start">
                 <Mail size={24} className="text-accent mr-4 mt-1" />
                 <div>
-                  <h4 className="font-semibold text-dark mb-1">Email</h4>
-                  <p>sales@gangapumps.com</p>
-                  <p>gangahitech@gmail.com</p>
-                  
+                  <h3 className="font-semibold text-dark mb-1">Email</h3>
+ <p><a href="mailto:sales@gangapumps.com" className="hover:text-accent">sales@gangapumps.com</a></p>
                 </div>
               </div>
               <div className="flex items-start">
                 <Clock size={24} className="text-accent mr-4 mt-1" />
                 <div>
-                  <h4 className="font-semibold text-dark mb-1">Business Hours</h4>
+                  <h3 className="font-semibold text-dark mb-1">Business Hours</h3>
                   <p>
-                    Monday - Saturday: 9:00 AM - 8:00 PM<br />
+                    Tuesday - Saturday: 9:00 AM - 7:30 PM<br />
+                    Sunday &amp; Monday: Closed<br />
                     
                   </p>
                 </div>

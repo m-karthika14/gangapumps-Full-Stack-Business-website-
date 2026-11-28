@@ -1,132 +1,185 @@
-import React from 'react';
-import { Helmet } from 'react-helmet';
+import Seo from '../components/Seo';
 import { Link } from 'react-router-dom';
+import { Phone } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { BUSINESS, GOOGLE_PROFILE, SITE_URL, localBusinessSchema, webPageSchema } from '../data/business';
+import { PROCESS_STEPS, howToBuySchema } from '../data/process';
+import { CATEGORIES, productsByCategory } from '../data/catalog/grundfos';
 
-const GrundfosPumpDealerBangalore: React.FC = () => {
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Ganga Electrical & Hardwares',
-    areaServed: 'Bangalore',
-    description: 'Authorized supplier of Grundfos pumps including pressure pumps, booster pumps and water pumps.',
-    brand: { '@type': 'Brand', name: 'Grundfos' },
-  };
+const PAGE_URL = `${SITE_URL}/grundfos-pump-dealer-bangalore`;
 
-  return (
-    <div style={{ paddingTop: '3cm' }} className="bg-white min-h-screen">
-      <Helmet>
-        <title>Grundfos Pump Dealer in Bangalore | Authorized Grundfos Water Pump Supplier</title>
-        <meta
-          name="description"
-          content="Looking for a Grundfos pump dealer in Bangalore? Buy genuine Grundfos pressure pumps, booster pumps and water pumps from trusted suppliers with installation support."
-        />
+const FAQS = [
+  {
+    q: 'Who is an authorised Grundfos dealer and distributor in Bangalore?',
+    a: `${BUSINESS.name}, 57/6, Opp N.P.K, Sajjepalya, Magadi Road, Bengaluru 560091, is an authorised Grundfos dealer and distributor for the Domestic Building Service range since ${BUSINESS.foundingYear}, listed on Grundfos India's DBS southern distributors page.`,
+  },
+  {
+    q: 'Where can I get the best price on Grundfos pumps in Bangalore?',
+    a: `From an authorised Grundfos distributor. ${BUSINESS.name} buys direct from Grundfos, so customers get distributor pricing on genuine stock with the full Grundfos warranty. Call or WhatsApp ${BUSINESS.phoneDisplay} with your building details for our best price.`,
+  },
+  {
+    q: 'Why are prices not listed online?',
+    a: 'The right model depends on your floors, bathrooms, pipe size and bath fittings, and Grundfos revises prices from time to time. We select the pump with you first, then give you our best current price on call or WhatsApp.',
+  },
+  {
+    q: 'Do you deliver Grundfos pumps outside Bangalore?',
+    a: 'Yes. After payment we deliver to your site anywhere in Karnataka. Delivery charges depend on your location.',
+  },
+  {
+    q: 'Is pressure setting (commissioning) included?',
+    a: 'Yes. Grundfos commissions every Grundfos pressure booster we supply free of charge. We do not install pumps; your plumber installs it and Grundfos handles warranty service.',
+  },
+];
 
-        <meta
-          name="keywords"
-          content="grundfos pump dealer bangalore, grundfos pumps bangalore, authorized grundfos dealer bangalore, grundfos water pump dealer, grundfos booster pump bangalore"
-        />
-
-        <link rel="canonical" href="https://gangapumps.com/grundfos-pump-dealer-bangalore" />
-
-        <meta property="og:title" content="Grundfos Pump Dealer in Bangalore" />
-        <meta
-          property="og:description"
-          content="Buy genuine Grundfos pumps in Bangalore including booster pumps, pressure pumps and submersible pumps from trusted suppliers."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://gangapumps.com/grundfos-pump-dealer-bangalore" />
-
-        <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
-      </Helmet>
-
-      <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200 text-dark">
-          <h1 className="text-3xl font-bold mb-4">Grundfos Pump Dealer in Bangalore</h1>
-
-          <section className="mb-6">
-            <h2 className="text-xl font-semibold mb-2">Introduction</h2>
-            <p className="text-gray-700">
-              If you are searching for a reliable <Link to="/grundfos-pump-dealer-bangalore" className="no-underline text-inherit"><strong>Grundfos pump dealer in Bangalore</strong></Link>, it is important to choose a trusted supplier who offers genuine products and professional guidance. Grundfos is one of the world's leading pump manufacturers, known for producing high-quality pumps designed for residential, commercial, and industrial water systems.
-            </p>
-
-            <p className="text-gray-700 mt-3">
-              Grundfos pumps are widely used for improving water pressure, pumping groundwater, and maintaining reliable water supply in homes and buildings. Many property owners choose <strong>Grundfos pumps in Bangalore</strong> because of their durability, efficiency, and advanced technology.
-            </p>
-          </section>
-
-          <section className="mb-6">
-            <h2 className="text-xl font-semibold mb-2">Why Choose Grundfos Pumps</h2>
-            <p className="text-gray-700">Grundfos pumps are known worldwide for their advanced engineering and reliable performance. They are designed to provide efficient water pumping solutions for different types of systems.</p>
-
-            <h3 className="font-semibold mt-3">High Efficiency</h3>
-            <p className="text-gray-700">Grundfos pumps are designed with energy-efficient motors that reduce electricity consumption while maintaining powerful performance.</p>
-
-            <h3 className="font-semibold mt-3">Reliable Water Pressure</h3>
-            <p className="text-gray-700">Grundfos pressure pumps and booster pumps ensure strong and consistent water flow throughout residential and commercial plumbing systems.</p>
-
-            <h3 className="font-semibold mt-3">Advanced Pump Technology</h3>
-            <p className="text-gray-700">Grundfos pumps include modern features such as automatic pressure control, intelligent motor systems, and durable construction.</p>
-
-            <h3 className="font-semibold mt-3">Long Lifespan</h3>
-            <p className="text-gray-700">High-quality materials and precision engineering allow Grundfos pumps to operate reliably for many years.</p>
-          </section>
-
-          <section className="mb-6">
-            <h2 className="text-xl font-semibold mb-2">Types of Grundfos Pumps Available</h2>
-            <p className="text-gray-700">As a trusted <strong>Grundfos water pump dealer in Bangalore</strong>, several types of pumps are available depending on the application including pressure pumps, booster pumps, submersible pumps and domestic water pumps.</p>
-          </section>
-
-          <section className="mb-6">
-            <h2 className="text-xl font-semibold mb-2">Choosing the Right Grundfos Pump</h2>
-            <p className="text-gray-700">Selecting the right pump depends on building height, number of water outlets, water source, required water pressure and system design. A professional <strong>Grundfos pump supplier in Bangalore</strong> can help evaluate these factors and recommend the best option.</p>
-          </section>
-
-          <section className="mb-6">
-            <h2 className="text-xl font-semibold mb-2">Areas We Serve in Bangalore</h2>
-            <p className="text-gray-700">We supply <strong>Grundfos pumps in Bangalore</strong> including Whitefield, BTM Layout, HSR Layout, Electronic City, Marathahalli, Indiranagar and Yelahanka.</p>
-            <p className="text-gray-700 mt-3">If you are searching online for <strong>Grundfos pump dealers near me</strong>, our team can help you find the right pump for your needs.</p>
-          </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl font-semibold mb-2">Frequently Asked Questions</h2>
-            <div className="space-y-4 text-gray-800">
-              <div>
-                <h3 className="font-semibold">Who is the best Grundfos pump dealer in Bangalore?</h3>
-                <p>Authorized dealers supply genuine Grundfos pumps and provide installation support and after-sales service.</p>
-              </div>
-
-              <div>
-                <h3 className="font-semibold">What types of pumps does Grundfos manufacture?</h3>
-                <p>Grundfos manufactures pressure pumps, booster pumps, submersible pumps, and water circulation pumps.</p>
-              </div>
-
-              <div>
-                <h3 className="font-semibold">Are Grundfos pumps suitable for homes?</h3>
-                <p>Yes. Many homes use <strong>Grundfos pressure pumps</strong> and booster pumps to maintain consistent water pressure.</p>
-              </div>
-
-              <div>
-                <h3 className="font-semibold">Why are Grundfos pumps popular?</h3>
-                <p>Grundfos pumps are known for their efficiency, reliability, and advanced technology.</p>
-              </div>
-
-              <div>
-                <h3 className="font-semibold">Where can I buy Grundfos pumps in Bangalore?</h3>
-                <p>Grundfos pumps can be purchased from trusted pump dealers who provide genuine products and expert installation services. Visit our <Link to="/products" className="no-underline text-inherit">products</Link> page or <Link to="/contact" className="no-underline text-inherit">contact us</Link> for local options.</p>
-              </div>
-            </div>
-          </section>
-
-          <p className="text-gray-700 mt-4">Related pages: <Link to="/grundfos-booster-pump" className="no-underline text-inherit">Grundfos booster pump</Link>, <Link to="/grundfos-pressure-pumps" className="no-underline text-inherit">Grundfos pressure pumps</Link>, <Link to="/submersible-pump-for-borewell" className="no-underline text-inherit">Submersible pump for borewell</Link>, <Link to="/pressure-pumps-bangalore" className="no-underline text-inherit">Pressure pumps Bangalore</Link>, <Link to="/deep-well-submersible-pump" className="no-underline text-inherit">Deep well submersible pump</Link>.</p>
-
-          <div className="mt-6 flex items-center gap-4">
-            <Link to="/contact" className="inline-block bg-primary text-white px-6 py-3 rounded-md">Contact Us</Link>
-            <Link to="/blogs/pressure-pumps-in-bangalore" className="text-primary font-semibold">Read our full buying guide →</Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Grundfos dealer and distributor in Bangalore', item: PAGE_URL },
+  ],
+};
+
+const GrundfosPumpDealerBangalore = () => (
+  <div className="bg-white min-h-screen pt-32">
+    <Seo
+      title="Authorised Grundfos Dealer & Distributor Bangalore | Ganga"
+      description="Looking for an authorised Grundfos distributor in Bangalore? Ganga Electrical & Hardwares, Magadi Road: genuine stock, distributor pricing, Karnataka delivery."
+      path="/grundfos-pump-dealer-bangalore"
+      schema={[
+        localBusinessSchema(),
+        webPageSchema('WebPage', '/grundfos-pump-dealer-bangalore', 'Authorised Grundfos dealer and distributor in Bangalore', 'Ganga Electrical & Hardwares, authorised Grundfos dealer and distributor in Bengaluru since 2006.'),
+        faqSchema,
+        breadcrumbSchema,
+        howToBuySchema(SITE_URL),
+      ]}
+    />
+
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 text-dark font-inter">
+      <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-4">
+        <Link to="/" className="hover:underline">Home</Link> <span aria-hidden="true">›</span> Grundfos dealer &amp; distributor
+      </nav>
+
+      <h1 className="font-playfair text-3xl sm:text-4xl font-bold">
+        Authorised Grundfos dealer and distributor in Bangalore
+      </h1>
+      <p className="speakable text-lg text-gray-700 mt-4 leading-relaxed">
+        {BUSINESS.name} on Magadi Road, Bengaluru has been an authorised Grundfos dealer and distributor for the
+        Domestic Building Service range since {BUSINESS.foundingYear}. We buy direct from Grundfos, so you get
+        distributor pricing on genuine Grundfos pumps with the full manufacturer warranty, delivered anywhere in
+        Karnataka. {BUSINESS.customersServed} customers have bought from us, and Grundfos commissions every pressure
+        booster free of charge.
+      </p>
+
+      <div className="mt-6 flex flex-col sm:flex-row gap-3">
+        <a
+          href={`tel:${BUSINESS.phone.replace(/-/g, '')}`}
+          className="inline-flex justify-center items-center gap-2 bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:bg-dark"
+        >
+          <Phone size={20} aria-hidden="true" /> Call for best price: {BUSINESS.phoneDisplay}
+        </a>
+        <a
+          href={`https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent('Hi Ganga Pumps, I need the best price on a Grundfos pump.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex justify-center items-center gap-2 bg-[#25D366] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1DA851]"
+        >
+          <FaWhatsapp size={20} aria-hidden="true" /> WhatsApp for best price
+        </a>
+      </div>
+
+      <section className="mt-12" aria-labelledby="why-heading">
+        <h2 id="why-heading" className="font-playfair text-2xl font-bold">Why buy from an authorised Grundfos distributor?</h2>
+        <p className="text-gray-700 mt-3">
+          Because you get the right pump, at distributor price, with a genuine Grundfos warranty.
+        </p>
+        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {[
+            ['Distributor pricing', 'We buy direct from Grundfos, so our customers get our best price on every model.'],
+            ['Genuine Grundfos stock', 'Every pump comes through the official Grundfos channel with the manufacturer warranty.'],
+            ['Officially listed', "We are listed on Grundfos India's DBS southern distributors page."],
+            ['Correct pump selection', 'We size the pump from your floors, bathrooms, pipe size and bath fittings, so you do not overpay for a bigger pump.'],
+            ['Delivery across Karnataka', 'We deliver to your site anywhere in Karnataka. Delivery charges apply.'],
+            ['Free commissioning', "Grundfos's service team sets the pressure on every Grundfos pressure booster free of charge."],
+          ].map(([title, text]) => (
+            <li key={title} className="rounded-xl border border-gray-200 p-5">
+              <h3 className="font-semibold">{title}</h3>
+              <p className="text-sm text-gray-700 mt-1">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-gray-600 mt-4">
+          Proof:{' '}
+          <a href={BUSINESS.grundfosListing} target="_blank" rel="noopener noreferrer" className="underline text-primary">
+            Grundfos India DBS southern distributors list
+          </a>{' '}
+          · {GOOGLE_PROFILE.rating}★ from {GOOGLE_PROFILE.reviewCount} reviews on{' '}
+          <a href={GOOGLE_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline text-primary">
+            Google
+          </a>{' '}
+          · {BUSINESS.awards[0]}
+        </p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="process-heading">
+        <h2 id="process-heading" className="font-playfair text-2xl font-bold">How do I buy a Grundfos pump from you?</h2>
+        <ol className="mt-4 space-y-3">
+          {PROCESS_STEPS.map((s, i) => (
+            <li key={s.title} className="flex gap-4">
+              <span className="shrink-0 w-8 h-8 rounded-full bg-accent text-dark font-bold flex items-center justify-center">{i + 1}</span>
+              <div>
+                <h3 className="font-semibold">{s.title}</h3>
+                <p className="text-gray-700 text-sm">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link to="/pump-selection" className="inline-flex mt-6 bg-accent text-dark font-bold px-6 py-3 rounded-lg hover:bg-[#e8b968]">
+          Start pump selection
+        </Link>
+      </section>
+
+      <section className="mt-12" aria-labelledby="range-heading">
+        <h2 id="range-heading" className="font-playfair text-2xl font-bold">Which Grundfos pumps do you supply?</h2>
+        <p className="text-gray-700 mt-3">The complete Grundfos Domestic Building Service range:</p>
+        <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {CATEGORIES.map((c) => (
+            <li key={c.id} className="rounded-lg bg-gray-50 p-4">
+              <Link to={`/products#${c.id}`} className="font-semibold text-primary hover:underline">{c.name}</Link>
+              <p className="text-sm text-gray-700 mt-1">
+                {productsByCategory(c.id).map((p) => p.shortName).join(', ')}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" className="font-playfair text-2xl font-bold">Frequently asked questions</h2>
+        <div className="mt-4 space-y-5">
+          {FAQS.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-semibold">{f.q}</h3>
+              <p className="text-gray-700 mt-1">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="text-gray-700 mt-10 text-sm">
+        Related: <Link to="/grundfos-pressure-pumps" className="underline">Grundfos pressure pumps</Link>,{' '}
+        <Link to="/pressure-pumps-bangalore" className="underline">pressure pumps in Bangalore</Link>,{' '}
+        <Link to="/submersible-pumps-bangalore" className="underline">submersible and borewell pumps</Link>,{' '}
+        <Link to="/contact" className="underline">contact</Link>.
+      </p>
+    </div>
+  </div>
+);
 
 export default GrundfosPumpDealerBangalore;

@@ -2,13 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
-// Expose a safe-typed accessAdmin on window for the temporary admin helper
-declare global {
-  interface Window {
-    accessAdmin?: (user: string, pass: string) => void;
-  }
-}
-
 const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -16,33 +9,27 @@ const Navbar = () => {
 
   
 
+  // Hide while scrolling down, show again when scrolling up or near the top
   useEffect(() => {
+    let lastY = window.scrollY;
     const handleScroll = () => {
-      setIsVisible(window.scrollY === 0);
+      const y = window.scrollY;
+      setIsVisible(y < 80 || y < lastY);
+      lastY = y;
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    // Temporary Admin Login - consider moving to env or backend
-    window.accessAdmin = (user: string, pass: string) => {
-      if (user === 'naren' && pass === 'richkids1514') {
-        console.log('%c✅ Access granted. Redirecting to admin...', 'color: green; font-weight: bold;');
-        window.location.href = '/admin';
-      } else {
-        console.log('%c❌ Incorrect credentials.', 'color: red; font-weight: bold;');
-      }
-    };
-  }, []);
 
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Products', path: '/products' },
-    { name: 'Estimate', path: '/contact' },
+    { name: 'Pump Selection', path: '/pump-selection' },
     { name: 'Reviews', path: '/reviews' },
-    { name: 'AboutUs', path: '/about' },
-    { name: 'Blog', path: '/blogs' }
+    { name: 'About us', path: '/about' },
+    { name: 'Blog', path: '/blogs' },
+    { name: 'Contact', path: '/contact' }
   ];
 
   return (
@@ -62,11 +49,10 @@ const Navbar = () => {
           <Link to="/" className="z-20">
             <img
               src="/new.avif"
-              alt="Ganga Electrical and Hardwares Logo"
+              alt="Ganga Electrical & Hardwares Logo"
               className="h-16 sm:h-20 lg:h-28 object-contain drop-shadow-[0_0_5px_rgba(221,168,83,0.7)] ml-[-20px] sm:ml-0"
 
               loading="eager"
-              fetchPriority="high"
               width={140}
               height={80}
             />
@@ -74,14 +60,14 @@ const Navbar = () => {
 
           {/* Desktop Links */}
           <ul
-            className="hidden md:flex items-center space-x-8 px-6 py-2 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-              bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg shadow-white/10"
+            className="hidden md:flex items-center space-x-4 lg:space-x-7 px-6 py-3 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+              bg-white/90 backdrop-blur-xl border border-white/60 shadow-lg"
           >
             {navLinks.map(({ name, path }) => (
               <li key={name}>
                 <Link
                   to={path}
-                  className={`font-inter text-lg font-semibold relative transition-all duration-200 text-black hover:text-black/80`}
+                  className={`font-inter text-base lg:text-lg font-semibold whitespace-nowrap relative transition-all duration-200 text-black hover:text-black/80`}
                 >
                   {name}
                   <span
@@ -144,14 +130,6 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* SEO Links for Googlebot */}
-      <div style={{ display: 'none' }}>
-        <a href="/products">View our Products</a>
-        <a href="/contact">Contact Ganga Electrical & Hardwares</a>
-       <a href="/about" aria-label="Learn more about Ganga Pumps">About Ganga Electrical & Hardwares</a>
-        <a href="/blogs" aria-label="Read our blog">Blog</a>
-        <a href="/reviews">Read Customer Reviews</a>
-      </div>
     </nav>
   );
 };
