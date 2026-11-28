@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
-import { Phone, Star, Award, Truck, ShieldCheck } from 'lucide-react';
+import { Phone, Star, Award, Truck, ShieldCheck, Clock, BadgeCheck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { BUSINESS } from '../../data/business';
 import HeroSlider from './HeroSlider';
 
 const trust = [
-  { icon: ShieldCheck, text: 'Authorised Grundfos dealer & distributor' },
+  { icon: ShieldCheck, text: 'Authorised Grundfos distributor' },
   { icon: Award, text: 'All India Highest Growth Award' },
-  { icon: Truck, text: 'Delivery across Karnataka' },
-  { icon: Star, text: '4.8 on Google (41 reviews)' },
+  { icon: Truck, text: BUSINESS.promises.delivery },
+  { icon: BadgeCheck, text: BUSINESS.promises.warranty },
+  { icon: Clock, text: `${BUSINESS.promises.reply} (opening hours)` },
+  { icon: Star, text: 'Rated 4.8 on Google (41 reviews)' },
 ];
 
 const HomeHero = () => (
@@ -28,12 +30,12 @@ const HomeHero = () => (
           id="hero-heading"
           className="font-playfair text-white text-4xl sm:text-5xl font-bold leading-tight"
         >
-          The right Grundfos pump for your building, delivered anywhere in Karnataka
+          The right Grundfos pump for your home, delivered anywhere in Karnataka
         </h1>
         <p className="font-inter text-[#D9E3F0] text-lg mt-5 leading-relaxed">
-          Authorised Grundfos dealer and distributor for the complete domestic range, so you get distributor
-          pricing on genuine Grundfos pumps. We select the pump over the phone, give you our best price, deliver it
-          to your site, and Grundfos commissions every pressure booster free of charge.
+          We are an authorised Grundfos distributor, so you get genuine Grundfos pumps at the best price. Tell us
+          about your building on a call. We will choose the right pump and deliver it the same day in Bengaluru, or
+          anywhere in Karnataka. Every pump comes with a 2-year warranty.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
@@ -41,7 +43,7 @@ const HomeHero = () => (
             to="/pump-selection"
             className="inline-flex justify-center items-center bg-accent text-dark font-inter font-bold text-lg px-6 py-3 rounded-lg hover:bg-[#e8b968] transition-colors"
           >
-            Get the right pump
+            Help me choose a pump
           </Link>
           <a
             href={`tel:${BUSINESS.phone.replace(/-/g, '')}`}
@@ -64,7 +66,7 @@ const HomeHero = () => (
     </div>
 
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {trust.map(({ icon: Icon, text }) => (
           <li
             key={text}

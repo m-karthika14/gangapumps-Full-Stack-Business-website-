@@ -51,7 +51,7 @@
     },
     {
       "source": "/grundfospumpdealerbangalore",
-      "destination": "/grundfos-pump-dealer-bangalore",
+      "destination": "/grundfos-distributor-bangalore",
       "permanent": true
     },
     {
@@ -367,6 +367,11 @@
     {
       "source": "/product/68808aee937c06235e96a664",
       "destination": "/product/dpc-aio",
+      "permanent": true
+    },
+    {
+      "source": "/grundfos-pump-dealer-bangalore",
+      "destination": "/grundfos-distributor-bangalore",
       "permanent": true
     }
   ],

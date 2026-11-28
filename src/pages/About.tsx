@@ -3,14 +3,14 @@ import { BUSINESS, localBusinessSchema, webPageSchema } from '../data/business';
 import Seo, { breadcrumbSchema, faqSchema } from '../components/Seo';
 
 const ABOUT_FAQS = [
-  { q: 'Who is Ganga Electrical & Hardwares?', a: 'A Bengaluru pump business on Magadi Road, founded in 2006, and an authorised Grundfos dealer and distributor for the Domestic Building Service range. More than 10,000 customers have bought pumps from us.' },
+  { q: 'Who is Ganga Electrical & Hardwares?', a: 'A Bengaluru pump business on Magadi Road, founded in 2006, and an authorised Grundfos distributor for the Domestic Building Service range. More than 10,000 customers have bought pumps from us.' },
   { q: 'What do you sell?', a: 'Only Grundfos: the complete Domestic Building Service range of 30 products, from SCALA2 and CM pressure boosters to SP borewell pumps, circulators, drainage pumps, lifting stations and pump controllers.' },
   { q: 'Do you install or service pumps?', a: 'No. We select and deliver the pump. Your plumber installs it, Grundfos commissions every pressure booster free of charge, and warranty service is handled by Grundfos.' },
-  { q: 'What awards have you received?', a: 'The All India Highest Growth Award from Grundfos, presented at the Grundfos DBS Premier League (GDPL) 2026.' },
+  { q: 'What awards have you received?', a: 'The All India Highest Growth Award from Grundfos.' },
   { q: 'Where do you deliver?', a: 'Anywhere in Karnataka. Pump selection is done by phone or WhatsApp, so customers outside Bengaluru do not need to visit the shop.' },
 ];
 
-const aboutPageSchema = webPageSchema('AboutPage', '/about', 'About Ganga Electrical & Hardwares', 'Authorised Grundfos dealer and distributor in Bengaluru since 2006.');
+const aboutPageSchema = webPageSchema('AboutPage', '/about', 'About Ganga Electrical & Hardwares', 'Authorised Grundfos distributor in Bengaluru since 2006.');
 
 const About = () => {
   return (
@@ -18,7 +18,7 @@ const About = () => {
       {/* SEO Helmet Meta Tags */}
       <Seo
         title="About Ganga Electrical & Hardwares | Since 2006"
-        description="Authorised Grundfos dealer and distributor on Magadi Road, Bengaluru since 2006. 10,000+ customers, All India Highest Growth Award, delivery across Karnataka."
+        description="Authorised Grundfos distributor on Magadi Road, Bengaluru since 2006. 10,000+ customers, All India Highest Growth Award, delivery across Karnataka."
         path="/about"
         schema={[localBusinessSchema(), aboutPageSchema, breadcrumbSchema([{ name: 'About', path: '/about' }]), faqSchema(ABOUT_FAQS)]}
       />
@@ -41,7 +41,7 @@ const About = () => {
         <div className="absolute inset-0 flex flex-col items-center justify-center h-full text-white text-center px-4 z-10" style={{ top: '60%', transform: 'translateY(-40%)', position: 'absolute' }}>
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">About Ganga Electrical &amp; Hardwares</h1>
           <p className="speakable text-lg max-w-2xl">
-            Authorised Grundfos dealer and distributor in Bengaluru since 2006.
+            Authorised Grundfos distributor in Bengaluru since 2006.
           </p>
         </div>
       </div>
@@ -60,7 +60,7 @@ const About = () => {
 
               <div className="space-y-6 text-white">
                 <p className="text-lg">
-                  Ganga Electrical &amp; Hardwares was founded in 2006 on Magadi Road, Bengaluru. We are an authorised dealer and distributor for Grundfos&apos;s Domestic Building Service range, which means our customers get distributor pricing on genuine stock: pressure booster pumps, twin booster systems, shower boosters, submersible pumps, circulators, drainage pumps and controllers. More than 10,000 customers have bought from us.
+                  Ganga Electrical &amp; Hardwares was founded in 2006 on Magadi Road, Bengaluru. We are an authorised distributor for Grundfos&apos;s Domestic Building Service range, which means our customers get distributor pricing on genuine stock: pressure booster pumps, twin booster systems, shower boosters, submersible pumps, circulators, drainage pumps and controllers. More than 10,000 customers have bought from us.
                 </p>
 
                 <p className="text-lg">
@@ -97,7 +97,7 @@ const About = () => {
                   <span className="text-green-300 text-2xl">🛡️</span>
                 </div>
                 <div className="text-3xl font-bold text-white mb-2">Grundfos</div>
-                <div className="text-white/80">Authorised dealer &amp; distributor</div>
+                <div className="text-white/80">Authorised distributor</div>
               </div>
 
               {/* Coverage Card */}
@@ -131,11 +131,11 @@ const About = () => {
 
             <div className="flex flex-col lg:flex-row justify-between items-start gap-12 text-center relative z-10">
               {[
-                { number: '01', icon: '📞', title: 'Call us', desc: 'Call or WhatsApp +91 98455 53322, or send the pump selection form.' },
+                { number: '01', icon: '📞', title: 'Call us', desc: 'Call or WhatsApp +91 99806 82495, or send the pump selection form.' },
                 { number: '02', icon: '📐', title: 'Pump selection', desc: 'We ask about floors, building size, bathrooms, pipe size and bath fittings, then recommend the right Grundfos model.' },
                 { number: '03', icon: '💳', title: 'Confirm and pay', desc: 'You confirm the pump and pay. We then quote the delivery charge to your location.' },
                 { number: '04', icon: '🚚', title: 'Delivery to your site', desc: 'We deliver to your address anywhere in Karnataka. Delivery charges apply.' },
-                { number: '05', icon: '✅', title: 'Free commissioning', desc: "Grundfos's service team sets the pressure on your booster pump free of charge." }
+                { number: '05', icon: '✅', title: 'Free pressure setting', desc: 'The Grundfos service team sets the pressure on your booster pump for free.' }
               ].map((step, index) => (
                 <div key={index} className="flex-1 relative">
                   <div className="relative mb-6 z-10">

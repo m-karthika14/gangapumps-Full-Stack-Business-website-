@@ -14,9 +14,9 @@ const CmModelTable = ({ detailed = false }: Props) => (
         Grundfos CM booster: all {CM_MODELS.length} models
       </h2>
       <p className="font-inter text-gray-700 mt-3 max-w-3xl">
-        Head is the height (in metres) the pump can push water. It falls as flow rises, so pick a model whose head at
-        your peak flow covers your building height plus the pressure you want at the top outlet. We do this
-        calculation for you during pump selection.
+        Head is how high (in metres) a pump can push water. The more water that flows, the lower the head. So the
+        right model must still have enough head at your busiest time to give good pressure on the top floor. We do
+        this calculation for you when we choose your pump.
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
@@ -62,8 +62,8 @@ const CmModelTable = ({ detailed = false }: Props) => (
         </table>
       </div>
       <p className="font-inter text-xs text-gray-500 mt-3">
-        Source: Grundfos CM domestic water pressure booster leaflet. Max head is at zero flow; max flow is the highest
-        flow point listed. Confirm the exact model with us before ordering.
+        Source: Grundfos CM booster leaflet. Max head is the head at zero flow. Max flow is the highest flow in the
+        table. Please confirm the model with us before you order.
       </p>
       {!detailed && (
         <p className="font-inter mt-4">

@@ -8,9 +8,9 @@ import Seo, { breadcrumbSchema, faqSchema } from '../components/Seo';
 const CONTACT_FAQS = [
   { q: 'What should I tell you when I call?', a: 'Number of floors, building dimensions, number of bathrooms, pipe size, and bath fittings: body jets, shower panels, shower size and ceiling showers. With these we can select the right Grundfos pump on the call.' },
   { q: 'Can I order without visiting the shop?', a: 'Yes. Pump selection is done by phone or WhatsApp. Once you confirm and pay, we deliver to your site anywhere in Karnataka; delivery charges depend on the location.' },
-  { q: 'When are you open?', a: 'Tuesday to Saturday, 9:00 AM to 7:30 PM. We are closed on Sunday and Monday; WhatsApp messages sent then are answered on Tuesday.' },
+  { q: 'When are you open?', a: 'Monday to Saturday, 9:00 AM to 7:30 PM. We are closed on Sunday; WhatsApp messages sent then are answered on Monday.' },
   { q: 'Where exactly is the shop?', a: 'At 57/6, opposite N.P.K, Sajjepalya, on Magadi Road, Bengaluru 560091. Use the Google Maps link on this page for directions.' },
-  { q: 'Do you give prices on the phone?', a: 'Yes. As an authorised Grundfos dealer and distributor we quote our best distributor price once the right model is selected.' },
+  { q: 'Do you give prices on the phone?', a: 'Yes. As an authorised Grundfos distributor we quote our best distributor price once the right model is selected.' },
 ];
 
 const contactPageSchema = webPageSchema('ContactPage', '/contact', 'Contact Ganga Pumps', 'Phone, WhatsApp, address and hours of Ganga Electrical & Hardwares, Bengaluru.');
@@ -61,8 +61,8 @@ Message: ${formData.message}`;
   return (
     <div className="min-h-screen bg-dark pt-40 pb-16 relative overflow-hidden">
       <Seo
-        title="Contact Ganga Pumps | Grundfos Dealer, Bengaluru"
-        description="Call or WhatsApp +91 98455 53322, or visit 57/6 Sajjepalya, Magadi Road, Bengaluru 560091, for Grundfos pump selection, best price and Karnataka delivery."
+        title="Contact Ganga Pumps | Grundfos Distributor, Bengaluru"
+        description="Call or WhatsApp +91 99806 82495, or visit 57/6 Sajjepalya, Magadi Road, Bengaluru 560091, for Grundfos pump selection, best price and Karnataka delivery."
         path="/contact"
         schema={[localBusinessSchema(), contactPageSchema, breadcrumbSchema([{ name: 'Contact', path: '/contact' }]), faqSchema(CONTACT_FAQS)]}
       />
@@ -83,9 +83,10 @@ Message: ${formData.message}`;
             Contact Ganga Electrical &amp; Hardwares
           </h1>
           <p className="speakable font-inter text-white text-base sm:text-lg max-w-3xl mx-auto">
-            Call or WhatsApp <a href="tel:+919845553322" className="text-accent font-semibold">+91 98455 53322</a>, Tuesday to
+            Call or WhatsApp <a href="tel:+919980682495" className="text-accent font-semibold">+91 99806 82495</a>, Monday to
             Saturday 9:00 AM to 7:30 PM, or visit us at 57/6, Opp N.P.K, Sajjepalya, Magadi Road, Bengaluru 560091. We
-            select the right Grundfos pump with you, give our best distributor price and deliver anywhere in Karnataka.
+            reply within 1 hour during opening hours, give our best distributor price, and deliver the same day in
+            Bengaluru or anywhere in Karnataka.
           </p>
         </div>
 
@@ -170,7 +171,8 @@ Message: ${formData.message}`;
                 <Phone size={24} className="text-accent mr-4 mt-1" />
                 <div>
                   <h3 className="font-semibold text-dark mb-1">Phone</h3>
- <p><a href="tel:+919845553322" className="hover:text-accent">+91 98455 53322</a> (call or WhatsApp)</p>
+ <p><a href="tel:+919980682495" className="hover:text-accent">+91 99806 82495</a> (call or WhatsApp)</p>
+                  <p>Also: <a href={`tel:${BUSINESS.altPhone.replace(/-/g, '')}`} className="hover:text-accent">{BUSINESS.altPhoneDisplay}</a></p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -202,8 +204,8 @@ Message: ${formData.message}`;
                 <div>
                   <h3 className="font-semibold text-dark mb-1">Business Hours</h3>
                   <p>
-                    Tuesday - Saturday: 9:00 AM - 7:30 PM<br />
-                    Sunday &amp; Monday: Closed<br />
+                    Monday - Saturday: 9:00 AM - 7:30 PM<br />
+                    Sunday: Closed<br />
                     
                   </p>
                 </div>

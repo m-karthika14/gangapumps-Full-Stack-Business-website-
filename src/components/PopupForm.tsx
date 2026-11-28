@@ -79,7 +79,7 @@ const PopupForm = () => {
       });
       setIsVisible(false);
       hideFor(HIDE_AFTER_SUBMIT_DAYS * 24 * 60 * 60 * 1000);
-      alert('Thank you! We will call you back shortly.');
+      alert('Thank you! We will call you back within 1 hour during opening hours.');
     } catch (err) {
       console.error('Error submitting lead:', err);
       const text = `Callback request\nName: ${formData.name}\nPhone: ${formData.phone}\nInterested in: ${formData.productOfInterest || '-'}`;
@@ -122,7 +122,7 @@ const PopupForm = () => {
           Need help choosing a pump?
         </h2>
         <p className="font-inter text-gray-600 mb-6">
-          Leave your number and our pump expert will call you back with a recommendation.
+          Leave your number. Our pump expert will call you back within 1 hour during opening hours.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">

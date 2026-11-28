@@ -10,6 +10,7 @@ import GoogleReviews from '../components/home/GoogleReviews';
 import ContactBand from '../components/home/ContactBand';
 import OurClients from '../components/OurClients';
 import FaqSection from '../components/FaqSection';
+import QuickQuote from '../components/QuickQuote';
 import Seo from '../components/Seo';
 import { howToBuySchema } from '../data/process';
 
@@ -30,20 +31,23 @@ const productListSchema = {
 const homePageSchema = webPageSchema(
   'WebPage',
   '/',
-  'Grundfos Dealer & Distributor Bangalore | Ganga Pumps',
-  'Authorised Grundfos dealer and distributor in Bengaluru since 2006, delivering across Karnataka.',
+  'Grundfos Distributor Bangalore | Ganga Pumps',
+  'Authorised Grundfos distributor in Bengaluru since 2006, delivering across Karnataka.',
 );
 
 const Home = () => (
   <div className="overflow-x-hidden">
     <Seo
-        title="Grundfos Dealer & Distributor Bangalore | Ganga Pumps"
-        description="Authorised Grundfos dealer and distributor in Bengaluru since 2006. Distributor pricing on genuine Grundfos pumps, Karnataka delivery, free commissioning."
+        title="Grundfos Distributor Bangalore | Ganga Pumps"
+        description="Authorised Grundfos distributor in Bengaluru since 2006. Genuine Grundfos pumps at distributor prices, same-day delivery in Bengaluru and a 2-year warranty."
         path="/"
         schema={[localBusinessSchema(), websiteSchema(), homePageSchema, productListSchema, howToBuySchema(SITE_URL)]}
       />
 
     <HomeHero />
+    <div className="bg-cream px-4 pt-10">
+      <QuickQuote className="max-w-4xl mx-auto" />
+    </div>
     <ApplicationFinder />
     <ProductRange />
     <CmModelTable />

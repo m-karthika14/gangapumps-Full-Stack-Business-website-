@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import GrundfosPumpDealerBangalore from './pages/GrundfosPumpDealerBangalore';
+import GrundfosDistributorBangalore from './pages/GrundfosDistributorBangalore';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Reviews from './pages/Reviews';
@@ -40,7 +40,7 @@ function App() {
                   ))}
                   <Route path="/awards" element={<Awards />} />
                   <Route path="/product/:slug" element={<ProductDetail />} />
-                  <Route path="/grundfos-pump-dealer-bangalore" element={<GrundfosPumpDealerBangalore />} />
+                  <Route path="/grundfos-distributor-bangalore" element={<GrundfosDistributorBangalore />} />
                   <Route path="/reviews" element={<Reviews />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/pump-selection" element={<PumpSelection />} />

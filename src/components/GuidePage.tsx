@@ -3,6 +3,7 @@ import { Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import Seo, { breadcrumbSchema, faqSchema, BUSINESS_REF } from './Seo';
 import ContactBand from './home/ContactBand';
+import QuickQuote from './QuickQuote';
 import { ProductCard } from './home/ProductRange';
 import { BUSINESS, SITE_URL, localBusinessSchema } from '../data/business';
 import { PROCESS_STEPS, howToBuySchema } from '../data/process';
@@ -67,7 +68,7 @@ const GuidePage = ({ guide: g }: { guide: Guide }) => {
         {g.kicker && <p className="text-accent font-semibold">{g.kicker}</p>}
         <h1 className="font-playfair text-3xl sm:text-4xl font-bold leading-tight">{g.h1}</h1>
         <p className="text-sm text-gray-500 mt-3">
-          By {BUSINESS.name}, authorised Grundfos dealer and distributor since {BUSINESS.foundingYear} ·{' '}
+          By {BUSINESS.name}, authorised Grundfos distributor since {BUSINESS.foundingYear} ·{' '}
           {isArticle ? 'Updated' : 'Last updated'} <time dateTime={dateText}>{dateLabel}</time>
         </p>
         <div className="speakable mt-5 space-y-3 text-lg text-gray-800 leading-relaxed">
@@ -95,6 +96,8 @@ const GuidePage = ({ guide: g }: { guide: Guide }) => {
             Pump selection form
           </Link>
         </div>
+
+        <QuickQuote className="mt-8" />
 
         {g.sections.map((s) => (
           <section key={s.q} className="mt-12" aria-labelledby={slug(s.q)}>

@@ -90,7 +90,7 @@ const KA_CITIES =
 
 const FAQ_DELIVERY = {
   q: 'Do you deliver Grundfos pumps outside Bangalore?',
-  a: 'Yes. After pump selection and payment we deliver to your site anywhere in Karnataka. Delivery charges depend on the location and are confirmed before dispatch.',
+  a: 'Yes. In Bengaluru we deliver the same day. After pump selection and payment we also deliver to any address in Karnataka. Delivery charges depend on the location and are confirmed before dispatch.',
 };
 const FAQ_COMMISSION = {
   q: 'Is pressure setting (commissioning) free?',
@@ -102,23 +102,23 @@ const FAQ_INSTALL = {
 };
 const FAQ_PRICE = {
   q: 'What is the price of a Grundfos pressure pump?',
-  a: 'It depends on the model your building needs. As an authorised Grundfos dealer and distributor we give distributor pricing: call or WhatsApp +91 98455 53322 with your floors, bathrooms and fittings for our best current price.',
+  a: 'It depends on the model your building needs. As an authorised Grundfos distributor we give distributor pricing: call or WhatsApp +91 99806 82495 with your floors, bathrooms and fittings for our best current price.',
 };
 
 // ---------- hub and landing pages ----------
 export const GUIDES: Guide[] = [
   {
     path: '/pressure-pumps-bangalore',
-    title: 'Pressure Pumps in Bangalore | Grundfos Dealer | Ganga',
+    title: 'Pressure Pumps in Bangalore | Grundfos Distributor | Ganga',
     description:
-      'Grundfos pressure pumps in Bangalore from an authorised dealer and distributor. Pump selection by phone, delivery across Karnataka and free commissioning.',
+      'Grundfos pressure pumps in Bangalore from an authorised distributor. Pump selection by phone, delivery across Karnataka and free commissioning.',
     h1: 'Pressure pumps in Bangalore: choose the right Grundfos booster',
     breadcrumb: 'Pressure pumps in Bangalore',
     kicker: 'Bengaluru · Karnataka',
     updated: UPDATED,
     intro: [
       'A pressure pump (booster pump) raises the water pressure at your taps and showers when the overhead tank or city supply alone is not enough. In Bangalore homes the usual problem is weak flow on the top floor, just below the overhead tank, and in rain showers and body jets.',
-      'Ganga Electrical & Hardwares, on Magadi Road, Bengaluru, is an authorised Grundfos dealer and distributor since 2006. We size the pump with you over the phone, give you distributor pricing, deliver it anywhere in Karnataka, and Grundfos commissions every pressure booster free of charge.',
+      'Ganga Electrical & Hardwares, on Magadi Road, Bengaluru, has been an authorised Grundfos distributor since 2006. We size the pump with you over the phone, give you distributor pricing, deliver it anywhere in Karnataka, and Grundfos commissions every pressure booster free of charge.',
     ],
     sections: [
       {
@@ -160,7 +160,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Which areas of Bangalore do you deliver to?',
-        a: `We deliver Grundfos pumps to every part of Bengaluru, including ${BLR_AREAS}. Delivery charges depend on the distance from our Magadi Road shop.`,
+        a: `We deliver Grundfos pumps the same day to every part of Bengaluru, including ${BLR_AREAS}. Delivery charges depend on the distance from our Magadi Road shop.`,
       },
       {
         q: 'Do you deliver pressure pumps across Karnataka?',
@@ -372,14 +372,14 @@ export const GUIDES: Guide[] = [
 
   {
     path: '/grundfos-pressure-pumps',
-    title: 'Grundfos Pressure Pumps & Boosters | Authorised Dealer',
+    title: 'Grundfos Pressure Pumps & Boosters | Authorised Distributor',
     description:
       'The full Grundfos pressure booster range: SCALA, CM, CME, CMB, twin boosters, UPA and JP. Buy from an authorised Grundfos distributor in Bengaluru.',
     h1: 'Grundfos pressure pumps: the complete booster range',
     breadcrumb: 'Grundfos pressure pumps',
     updated: UPDATED,
     intro: [
-      'Grundfos makes pressure boosters for every home and building size, from the small UPA inline booster to CMBE twin sets for apartment blocks. All of them are available from Ganga Electrical & Hardwares, an authorised Grundfos dealer and distributor in Bengaluru since 2006.',
+      'Grundfos makes pressure boosters for every home and building size, from the small UPA inline booster to CMBE twin sets for apartment blocks. All of them are available from Ganga Electrical & Hardwares, an authorised Grundfos distributor in Bengaluru since 2006.',
       'Buying from an authorised distributor means genuine stock, the full Grundfos manufacturer warranty, distributor pricing, and free commissioning (pressure setting) of every Grundfos pressure booster by Grundfos.',
     ],
     sections: [
@@ -399,8 +399,8 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'How do I know a Grundfos pump is genuine?',
-        a: 'Buy from a dealer listed by Grundfos. Ganga Electrical & Hardwares appears on Grundfos India’s DBS southern distributors list, and every pump we supply carries the Grundfos manufacturer warranty.',
-        links: [{ to: '/grundfos-pump-dealer-bangalore', label: 'Grundfos dealer and distributor in Bangalore' }],
+        a: 'Buy from a distributor listed by Grundfos. Ganga Electrical & Hardwares appears on Grundfos India’s DBS southern distributors list, and every pump we supply carries the Grundfos manufacturer warranty.',
+        links: [{ to: '/grundfos-distributor-bangalore', label: 'Grundfos distributor in Bangalore' }],
       },
     ],
     products: productsByCategory('pressure-boosting').map((p) => p.slug),
@@ -420,7 +420,7 @@ export const GUIDES: Guide[] = [
       { to: '/products', label: 'All 30 Grundfos products' },
       { to: '/pressure-pump-for-home', label: 'Pressure pump for a house' },
       { to: '/booster-pump-for-building', label: 'Booster pump sizing for buildings' },
-      { to: '/grundfos-pump-dealer-bangalore', label: 'Authorised Grundfos distributor' },
+      { to: '/grundfos-distributor-bangalore', label: 'Authorised Grundfos distributor' },
     ],
   },
 
@@ -434,7 +434,7 @@ export const GUIDES: Guide[] = [
     updated: UPDATED,
     intro: [
       'For a borewell, the Grundfos SP is an all-stainless-steel submersible with a rewindable motor. For a sump or open well filling an overhead tank, the SmART SUB openwell submersible is the usual choice. If you want constant pressure straight from a borewell or sump to the house, the SQE does that with built-in electronic control.',
-      'Ganga Electrical & Hardwares is an authorised Grundfos dealer and distributor. We select the model from your borewell details and deliver anywhere in Karnataka.',
+      'Ganga Electrical & Hardwares is an authorised Grundfos distributor. We select the model from your borewell details and deliver anywhere in Karnataka.',
     ],
     sections: [
       {
@@ -468,7 +468,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: 'What is the price of a Grundfos borewell pump?',
-        a: 'It depends on the borewell depth, water level and yield. Share those details on call or WhatsApp (+91 98455 53322) and we give our distributor price for the right SP model.',
+        a: 'It depends on the borewell depth, water level and yield. Share those details on call or WhatsApp (+91 99806 82495) and we give our distributor price for the right SP model.',
       },
       {
         q: 'Do you install borewell pumps?',
@@ -511,7 +511,7 @@ export const POSTS: Guide[] = [
       { q: '4. Where will the pump draw water from?', a: 'From the overhead tank outlet, a sump, a borewell or the city supply. This decides between a booster such as SCALA2 or CM, a jet pump, or a submersible like SQE.' },
       { q: '5. Do you need a pressure tank or constant pressure?', a: 'CM boosters work with a 24–100 L pressure tank to cut pump starts. SCALA2, CMB with Pressure Manager and CME/CMBE hold pressure without a separate tank.' },
       { q: '6. Is it protected against dry running?', a: 'Tanks run dry. Choose a pump with dry-run protection (SCALA1, SCALA2, CMB with PM1, CMBE Twin) or add a Grundfos pump controller.' },
-      { q: '7. Is it genuine, with a manufacturer warranty?', a: 'Buy from an authorised Grundfos dealer and distributor so you get genuine stock, the Grundfos warranty and free Grundfos commissioning for pressure boosters.' },
+      { q: '7. Is it genuine, with a manufacturer warranty?', a: 'Buy from an authorised Grundfos distributor so you get genuine stock, the Grundfos warranty and free Grundfos commissioning for pressure boosters.' },
     ],
     products: ['scala2', 'cm-domestic-pressure-booster', 'upa'],
     howTo: true,
@@ -639,7 +639,7 @@ export const POSTS: Guide[] = [
     products: ['scala2', 'scala1', 'cm-domestic-pressure-booster'],
     howTo: true,
     faqs: [
-      { q: 'What is the price of the Grundfos SCALA2?', a: 'Call or WhatsApp +91 98455 53322 for our current distributor price. We confirm SCALA2 is right for your house first.' },
+      { q: 'What is the price of the Grundfos SCALA2?', a: 'Call or WhatsApp +91 99806 82495 for our current distributor price. We confirm SCALA2 is right for your house first.' },
       FAQ_COMMISSION,
       FAQ_INSTALL,
     ],

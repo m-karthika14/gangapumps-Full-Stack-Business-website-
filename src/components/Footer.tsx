@@ -13,7 +13,7 @@ const QUICK_LINKS = [
 ];
 
 const GUIDE_LINKS = [
-  { to: '/grundfos-pump-dealer-bangalore', text: 'Grundfos dealer & distributor Bangalore' },
+  { to: '/grundfos-distributor-bangalore', text: 'Grundfos distributor Bangalore' },
   { to: '/pressure-pumps-bangalore', text: 'Pressure pumps in Bangalore' },
   { to: '/pressure-pump-for-home', text: 'Pressure pump for home' },
   { to: '/pressure-pump-for-apartment', text: 'Pressure pump for apartments' },
@@ -37,8 +37,8 @@ const Footer = () => {
           <div>
             <p className="font-playfair text-xl font-bold mb-4">{BUSINESS.name}</p>
             <p className={`font-inter ${muted}`}>
-              Authorised Grundfos dealer and distributor since {BUSINESS.foundingYear}. Distributor pricing, pump
-              selection over the phone, delivery across Karnataka and free Grundfos commissioning for pressure boosters.
+              Authorised Grundfos distributor since {BUSINESS.foundingYear}. Distributor prices, same-day delivery in
+              Bengaluru, delivery across Karnataka and a 2-year warranty on every pump.
             </p>
           </div>
 
@@ -66,6 +66,10 @@ const Footer = () => {
               <Phone size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
               <a href={`tel:${BUSINESS.phone.replace(/-/g, '')}`} className="hover:underline">{BUSINESS.phoneDisplay}</a>
               <span>(call or WhatsApp)</span>
+            </p>
+            <p className="pl-7">
+              Also:{' '}
+              <a href={`tel:${BUSINESS.altPhone.replace(/-/g, '')}`} className="hover:underline">{BUSINESS.altPhoneDisplay}</a>
             </p>
             <p className="flex gap-2">
               <Mail size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
