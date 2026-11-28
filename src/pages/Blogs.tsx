@@ -1,72 +1,70 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import Seo, { breadcrumbSchema, faqSchema } from '../components/Seo';
+import FaqList from '../components/FaqList';
+import ContactBand from '../components/home/ContactBand';
+import { POSTS } from '../data/guides';
+import { SITE_URL, webPageSchema } from '../data/business';
 
-const posts = [
-  {
-    title: 'Pressure Pumps in Bangalore – Complete Buying Guide',
-    slug: 'pressure-pumps-in-bangalore',
-    description: 'Types of pumps, best models for homes & apartments, installation tips, and where to buy in Bangalore.'
-  },
-  {
-    title: 'Best Water Pressure Pump for Apartments in Bangalore',
-    slug: 'best-water-pressure-pump-apartment-bangalore',
-    description: 'Common apartment problems and the best booster pump solutions and models.'
-  },
-  {
-    title: 'How to Increase Water Pressure in Apartments',
-    slug: 'how-to-increase-water-pressure-apartment',
-    description: 'Reasons for low pressure, pump options, and pipe/tank fixes.'
-  },
-  {
-    title: 'Best Booster Pump for Home Water Pressure',
-    slug: 'best-booster-pump-home',
-    description: 'Booster pump basics, recommended models and when to install one.'
-  },
-  {
-    title: 'Grundfos Scala2 Pump Review',
-    slug: 'grundfos-scala2-review',
-    description: 'Overview, features, benefits, installation and why it is popular.'
-  },
-  {
-    title: 'Water Pressure Pump Installation in Bangalore',
-    slug: 'water-pressure-pump-installation-bangalore',
-    description: 'Installation steps, expected costs in Bangalore and maintenance tips.'
-  }
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE_URL}/blogs#blog`,
+  name: 'Ganga Pumps blog: Grundfos pump guides',
+  url: `${SITE_URL}/blogs`,
+  publisher: { '@id': `${SITE_URL}/#business` },
+  blogPost: POSTS.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.h1,
+    url: `${SITE_URL}${p.path}`,
+    datePublished: p.article!.published,
+    dateModified: p.article!.modified,
+  })),
+};
+
+const BLOG_FAQS = [
+  { q: 'Who writes these guides?', a: 'The team at Ganga Electrical & Hardwares, an authorised Grundfos dealer and distributor in Bengaluru since 2006, based on the questions customers ask on pump-selection calls.' },
+  { q: 'Can you help me choose a pump after reading?', a: 'Yes. Call or WhatsApp +91 98455 53322, or send the pump selection form, and we recommend the right Grundfos model with our best price.' },
 ];
 
-const Blogs = () => {
-  return (
-    // Use paddingTop instead of marginTop so the white background covers the area above the card
-    <div style={{ paddingTop: '3cm' }} className="bg-white">
-      <Helmet>
-        <title>Blog | Ganga Electrical & Hardwares</title>
-        <meta name="description" content="Read expert articles about pressure pumps, installation and buying guides in Bangalore." />
-        <link rel="canonical" href="https://gangapumps.com/blogs" />
-      </Helmet>
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200 text-dark">
-          <h1 className="text-4xl font-bold mb-6 text-dark">From the Ganga Pumps Blog</h1>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <article key={post.slug} className="bg-transparent p-0">
-              <h2 className="text-xl font-semibold mb-2 text-dark">
-                <Link to={`/blogs/${post.slug}`} className="hover:underline">
-                  {post.title}
-                </Link>
-              </h2>
-              <p className="text-sm text-gray-700 mb-4">{post.description}</p>
-              <Link to={`/blogs/${post.slug}`} className="text-primary font-semibold">
-                Read more →
-              </Link>
-            </article>
-          ))}
-          </div>
-        </div>
+const Blogs = () => (
+  <div className="bg-white pt-32">
+    <Seo
+      title="Pump Guides & Blog | Ganga Electrical & Hardwares"
+      description="Practical guides from an authorised Grundfos distributor: sizing pressure pumps, fixing low water pressure, comparing SCALA2, CM and UPA, and installation tips."
+      path="/blogs"
+      schema={[
+        webPageSchema('CollectionPage', '/blogs', 'Pump guides', 'Guides on sizing and choosing Grundfos pumps.'),
+        blogSchema,
+        breadcrumbSchema([{ name: 'Blog', path: '/blogs' }]),
+        faqSchema(BLOG_FAQS),
+      ]}
+    />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 font-inter text-dark">
+      <h1 className="font-playfair text-3xl sm:text-4xl font-bold">Pump guides from an authorised Grundfos distributor</h1>
+      <p className="speakable mt-4 text-lg text-gray-700 max-w-3xl">
+        Straight answers to the questions our customers ask most: how to size a pressure pump, how to fix low water
+        pressure, which Grundfos booster suits a home, and what your plumber needs for installation.
+      </p>
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {POSTS.map((p) => (
+          <article key={p.path} className="rounded-xl border border-gray-200 p-6 flex flex-col">
+            <h2 className="text-xl font-semibold leading-snug">
+              <Link to={p.path} className="hover:underline">{p.h1}</Link>
+            </h2>
+            <p className="text-sm text-gray-700 mt-3 flex-grow">{p.description}</p>
+            <p className="text-xs text-gray-500 mt-4">
+              Updated <time dateTime={p.article!.modified}>{p.article!.modified}</time>
+            </p>
+            <Link to={p.path} className="text-primary font-semibold mt-2" aria-label={`Read: ${p.h1}`}>
+              Read the guide →
+            </Link>
+          </article>
+        ))}
       </div>
+      <FaqList faqs={BLOG_FAQS} className="mt-14" />
     </div>
-  );
-};
+    <ContactBand />
+  </div>
+);
 
 export default Blogs;

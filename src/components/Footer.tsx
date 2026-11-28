@@ -1,191 +1,94 @@
-import { Phone, Mail, MapPin } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { BUSINESS, GOOGLE_PROFILE } from '../data/business';
+
+const QUICK_LINKS = [
+  { to: '/', text: 'Home' },
+  { to: '/products', text: 'All products' },
+  { to: '/pump-selection', text: 'Pump selection' },
+  { to: '/reviews', text: 'Reviews' },
+  { to: '/awards', text: 'Awards' },
+  { to: '/about', text: 'About us' },
+  { to: '/contact', text: 'Contact' },
+];
+
+const GUIDE_LINKS = [
+  { to: '/grundfos-pump-dealer-bangalore', text: 'Grundfos dealer & distributor Bangalore' },
+  { to: '/pressure-pumps-bangalore', text: 'Pressure pumps in Bangalore' },
+  { to: '/pressure-pump-for-home', text: 'Pressure pump for home' },
+  { to: '/pressure-pump-for-apartment', text: 'Pressure pump for apartments' },
+  { to: '/booster-pump-for-building', text: 'Booster pump for buildings' },
+  { to: '/grundfos-pressure-pumps', text: 'Grundfos pressure pumps' },
+  { to: '/submersible-pumps-bangalore', text: 'Submersible & borewell pumps' },
+  { to: '/blogs', text: 'Pump guides' },
+];
 
 const Footer = () => {
-  const location = useLocation();
-
-  const isWhiteFooter =
-    location.pathname === '/contact' ||
-    location.pathname === '/products' ||
-    location.pathname === '/reviews' ||
-    location.pathname.startsWith('/product/');
+  const { pathname } = useLocation();
+  const light = ['/contact', '/products', '/reviews'].includes(pathname) || pathname.startsWith('/product/');
+  const muted = light ? 'text-[#222]' : 'text-gray-300';
+  const link = `font-inter block transition-colors ${light ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`;
+  const a = BUSINESS.address;
 
   return (
-    <>
-      <Helmet>
-        <title>Ganga Electrical & Hardwares</title>
-        
-       
-      </Helmet>
-
-      {/* Hidden image to improve LCP if image not in DOM elsewhere */}
-      <img
-        src="/new.avif"
-        alt="Storefront"
-        width="1"
-        height="1"
-        loading="lazy"
-        fetchPriority="low"
-        style={{ display: 'none' }}
-      />
-
-      <footer
-        className={`${isWhiteFooter ? 'bg-white text-dark' : 'bg-dark text-white'} py-12`}
-        aria-label="Footer with contact and navigation links"
-        role="contentinfo"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
-
-            {/* Company Info */}
-            <div>
-              <h3 className="font-playfair text-xl font-bold mb-4">
-                Ganga Electrical and Hardwares
-              </h3>
-              <p className={`font-inter mb-4 ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}>
-                Your trusted partner for all electrical and plumbing needs.
-                Quality products, reliable service, competitive prices since decades.
-              </p>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-              <h4 className="font-playfair text-lg font-semibold mb-4">Quick Links</h4>
-              <nav className="space-y-2" aria-label="Footer navigation links">
-                {[
-                  { href: '/', text: 'Home' },
-                  { href: '/products', text: 'Products' },
-                  { href: '/contact', text: 'Estimate' },
-                  { href: '/reviews', text: 'Reviews' },
-                  { href: '/about', text: 'AboutUs' }
-                ].map(({ href, text }) => (
-                  <a
-                    key={text}
-                    href={href}
-                    className={`font-inter block transition-colors ${
-                      isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'
-                    }`}
-                  >
-                    {text}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            {/* Contact Info */}
-            <div>
-              <h4 className="font-playfair text-lg font-semibold mb-4">Contact Info</h4>
-              <address className="space-y-3 not-italic text-sm">
-                <div className="flex items-center">
-                  <Phone size={24} className="mr-3 text-accent" aria-hidden="true" />
-                  <div className="flex flex-col">
-                    <a
-                      href="tel:+919986082495"
-                      className={`font-inter ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}
-                    >
-                      +919986082495
-                    </a>
-                    <a
-                      href="tel:+919980682495"
-                      className={`font-inter ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}
-                    >
-                      +919980682495
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-center">
-                  <Mail size={24} className="mr-3 text-accent" aria-hidden="true" />
-                  <div className="flex flex-col">
-                    <a
-                      href="mailto:sales@gangapumps.com"
-                      className={`font-inter ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}
-                    >
-                      sales@gangapumps.com
-                    </a>
-                    <a
-                      href="mailto:gangahitech@gmail.com"
-                      className={`font-inter ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}
-                    >
-                      gangahitech@gmail.com
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start break-words">
-                  <MapPin size={32} className="mr-3 mt-1 text-accent" aria-hidden="true" />
-                  <span className={`font-inter ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}>
-                   57/6, Opp N.P.K, Sajjepalya, Magadi Road-560091, Bangalore
-
-                  </span>
-                </div>
-              </address>
-            </div>
-          </div>
-
-          {/* Footer Bottom */}
-          <div className={`border-t mt-8 pt-8 text-center ${isWhiteFooter ? 'border-gray-300' : 'border-gray-700'}`}>
-            {/* Pump Solutions links - kept compact and responsive */}
-            <div className="max-w-3xl mx-auto mb-6">
-              <h3 className={`font-playfair text-lg font-semibold mb-3 ${isWhiteFooter ? 'text-[#222]' : 'text-gray-100'}`}>
-                Pump Solutions in Bangalore
-              </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 list-none p-0 m-0">
-                <li>
-                  <a href="/pressure-pumps-bangalore" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Pressure Pumps in Bangalore
-                  </a>
-                </li>
-                <li>
-                  <a href="/water-pressure-pump-bangalore" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Water Pressure Pump Bangalore
-                  </a>
-                </li>
-                <li>
-                  <a href="/pressure-pump-for-apartment" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Pressure Pump for Apartment
-                  </a>
-                </li>
-                <li>
-                  <a href="/pressure-pump-for-home" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Pressure Pump for Home
-                  </a>
-                </li>
-                <li>
-                  <a href="/pressure-booster-pump-bangalore" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Booster Pump Bangalore
-                  </a>
-                </li>
-                <li>
-                  <a href="/grundfos-pressure-pumps" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Grundfos Pressure Pumps
-                  </a>
-                </li>
-                <li>
-                  <a href="/submersible-pumps-bangalore" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Submersible Pumps Bangalore
-                  </a>
-                </li>
-               <li>
-                  <a href="/blogs" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Pump Buying Guides
-                  </a>
-                </li>
-                <li>
-                  <a href="/submersible-pump-dealer-bangalore" className={`font-inter block ${isWhiteFooter ? 'text-[#222] hover:text-primary' : 'text-gray-300 hover:text-accent'}`}>
-                    Submersible Pump Dealer Bangalore
-                  </a>
-                </li>
-                
-              </ul>
-            </div>
-
-            <p className={`font-inter ${isWhiteFooter ? 'text-[#222]' : 'text-gray-300'}`}>
-              © 2026 Ganga Electrical and Hardwares. All rights reserved.
+    <footer className={`${light ? 'bg-white text-dark' : 'bg-dark text-white'} py-12`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <p className="font-playfair text-xl font-bold mb-4">{BUSINESS.name}</p>
+            <p className={`font-inter ${muted}`}>
+              Authorised Grundfos dealer and distributor since {BUSINESS.foundingYear}. Distributor pricing, pump
+              selection over the phone, delivery across Karnataka and free Grundfos commissioning for pressure boosters.
             </p>
           </div>
+
+          <nav aria-label="Footer: site">
+            <p className="font-playfair text-lg font-semibold mb-4">Quick links</p>
+            <ul className="space-y-2">
+              {QUICK_LINKS.map((l) => (
+                <li key={l.to}><Link to={l.to} className={link}>{l.text}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer: guides">
+            <p className="font-playfair text-lg font-semibold mb-4">Pump guides</p>
+            <ul className="space-y-2">
+              {GUIDE_LINKS.map((l) => (
+                <li key={l.to}><Link to={l.to} className={link}>{l.text}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <address className={`not-italic font-inter space-y-3 ${muted}`}>
+            <p className="font-playfair text-lg font-semibold mb-1 text-inherit">Contact</p>
+            <p className="flex gap-2">
+              <Phone size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
+              <a href={`tel:${BUSINESS.phone.replace(/-/g, '')}`} className="hover:underline">{BUSINESS.phoneDisplay}</a>
+              <span>(call or WhatsApp)</span>
+            </p>
+            <p className="flex gap-2">
+              <Mail size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
+              <a href={`mailto:${BUSINESS.email}`} className="hover:underline">{BUSINESS.email}</a>
+            </p>
+            <p className="flex gap-2">
+              <MapPin size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
+              <a href={GOOGLE_PROFILE.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {a.streetAddress}, {a.addressLocality}, {a.addressRegion} {a.postalCode}
+              </a>
+            </p>
+            <p className="flex gap-2">
+              <Clock size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
+              <span>{BUSINESS.hoursDisplay}</span>
+            </p>
+          </address>
         </div>
-      </footer>
-    </>
+
+        <p className={`font-inter text-center border-t mt-10 pt-8 ${light ? 'border-gray-300' : 'border-gray-700'} ${muted}`}>
+          © {new Date().getFullYear()} {BUSINESS.name}. Grundfos is a trademark of Grundfos Holding A/S.
+        </p>
+      </div>
+    </footer>
   );
 };
 

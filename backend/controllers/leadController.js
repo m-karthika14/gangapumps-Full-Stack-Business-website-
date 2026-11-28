@@ -19,9 +19,29 @@ if (process.env.RESEND_API_KEY) {
   };
 }
 
+// Escape user input before putting it into email HTML
+const esc = (v) =>
+  String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 exports.addLead = async (req, res) => {
   try {
-    const { type, name, phone, email, productOfInterest, message } = req.body;
+    const raw = req.body || {};
+    const type = String(raw.type || '').trim();
+    const name = esc(String(raw.name || '').trim().slice(0, 100));
+    const phone = esc(String(raw.phone || '').trim().slice(0, 20));
+    const email = raw.email ? String(raw.email).trim().slice(0, 200) : undefined;
+    const productOfInterest = raw.productOfInterest ? esc(String(raw.productOfInterest).slice(0, 200)) : undefined;
+    const message = raw.message ? esc(String(raw.message).slice(0, 2000)) : undefined;
+    const messageHtml = message ? message.replace(/\r?\n/g, '<br/>') : undefined;
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ message: 'Invalid email address.' });
+    }
 
     if (!type || !name || !phone) {
       return res.status(400).json({ message: 'type, name, and phone are required.' });
@@ -59,7 +79,7 @@ exports.addLead = async (req, res) => {
           <li><strong>Name:</strong> ${name}</li>
           <li><strong>Phone:</strong> ${phone}</li>
           <li><strong>Email:</strong> ${email || "N/A"}</li>
-          <li><strong>Message:</strong> ${message || "N/A"}</li>
+          <li><strong>Message:</strong><br/>${messageHtml || "N/A"}</li>
           <li><strong>Time:</strong> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</li>
         </ul>
       `;
@@ -73,7 +93,7 @@ exports.addLead = async (req, res) => {
           <li><strong>Phone:</strong> ${phone}</li>
           <li><strong>Email:</strong> ${email || "N/A"}</li>
           <li><strong>Product of Interest:</strong> ${productOfInterest || "N/A"}</li>
-          <li><strong>Message:</strong> ${message || "N/A"}</li>
+          <li><strong>Message:</strong><br/>${messageHtml || "N/A"}</li>
           <li><strong>Time:</strong> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</li>
         </ul>
       `;
@@ -104,7 +124,7 @@ exports.addLead = async (req, res) => {
     res.status(201).json(newLead);
   } catch (error) {
     console.error('❌ Error adding lead or sending email:', error);
-    res.status(500).json({ message: 'Failed to add lead or send email', error });
+    res.status(500).json({ message: 'Failed to add lead or send email' });
   }
 };
 

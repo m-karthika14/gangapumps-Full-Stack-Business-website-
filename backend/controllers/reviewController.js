@@ -11,8 +11,16 @@ exports.getAllReviews = async (req, res) => {
 
 exports.createReview = async (req, res) => {
   try {
+    const { productId, name, rating, comment } = req.body || {};
+    const r = Number(rating);
+    if (!name || !comment || !(r >= 1 && r <= 5)) {
+      return res.status(400).json({ error: 'name, comment and a rating from 1 to 5 are required' });
+    }
     const review = new Review({
-      ...req.body,
+      productId: productId ? String(productId).slice(0, 100) : undefined,
+      name: String(name).trim().slice(0, 100),
+      rating: Math.round(r),
+      comment: String(comment).trim().slice(0, 2000),
       date: new Date().toISOString().split('T')[0]
     });
     const saved = await review.save();

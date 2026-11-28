@@ -1,5 +1,402 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "gangapumps.com"
+        }
+      ],
+      "destination": "https://www.gangapumps.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/bestboosterpumphome",
+      "destination": "/blogs/best-booster-pump-home",
+      "permanent": true
+    },
+    {
+      "source": "/bestwaterpressurepumpapartmentbangalore",
+      "destination": "/blogs/best-water-pressure-pump-apartment-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/boosterpumpforbuilding",
+      "destination": "/booster-pump-for-building",
+      "permanent": true
+    },
+    {
+      "source": "/borewellsubmersiblepump",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/deepwellsubmersiblepump",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/grundfosboosterpump",
+      "destination": "/grundfos-pressure-pumps",
+      "permanent": true
+    },
+    {
+      "source": "/grundfospressurepumps",
+      "destination": "/grundfos-pressure-pumps",
+      "permanent": true
+    },
+    {
+      "source": "/grundfospumpdealerbangalore",
+      "destination": "/grundfos-pump-dealer-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/grundfosscala2review",
+      "destination": "/blogs/grundfos-scala2-review",
+      "permanent": true
+    },
+    {
+      "source": "/grundfosscalapump",
+      "destination": "/product/scala2",
+      "permanent": true
+    },
+    {
+      "source": "/grundfoswaterpressurepump",
+      "destination": "/grundfos-pressure-pumps",
+      "permanent": true
+    },
+    {
+      "source": "/howtoincreasewaterpressureapartment",
+      "destination": "/blogs/how-to-increase-water-pressure-apartment",
+      "permanent": true
+    },
+    {
+      "source": "/pressureboosterpumpbangalore",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpforapartment",
+      "destination": "/pressure-pump-for-apartment",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpforhome",
+      "destination": "/pressure-pump-for-home",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpsbangalore",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpsbtm",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpselectroniccity",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpshsrlayout",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpsinbangalore",
+      "destination": "/blogs/pressure-pumps-in-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpsmarathahalli",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressurepumpswhitefield",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/submersiblepumpdealerbangalore",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/submersiblepumpforborewell",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/submersiblepumpsbangalore",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/waterpressurepumpbangalore",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/waterpressurepumpinstallationbangalore",
+      "destination": "/blogs/water-pressure-pump-installation-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/water-pressure-pump-bangalore",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-booster-pump-bangalore",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-pumps-whitefield",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-pumps-btm",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-pumps-hsr-layout",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-pumps-electronic-city",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-pumps-marathahalli",
+      "destination": "/pressure-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/grundfos-booster-pump",
+      "destination": "/grundfos-pressure-pumps",
+      "permanent": true
+    },
+    {
+      "source": "/grundfos-water-pressure-pump",
+      "destination": "/grundfos-pressure-pumps",
+      "permanent": true
+    },
+    {
+      "source": "/grundfos-scala-pump",
+      "destination": "/product/scala2",
+      "permanent": true
+    },
+    {
+      "source": "/submersible-pump-for-borewell",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/borewell-submersible-pump",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/submersible-pump-dealer-bangalore",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/deep-well-submersible-pump",
+      "destination": "/submersible-pumps-bangalore",
+      "permanent": true
+    },
+    {
+      "source": "/product/6866b4f28857b45867931444",
+      "destination": "/product/cm-domestic-pressure-booster",
+      "permanent": true
+    },
+    {
+      "source": "/product/686f988d21f08348e8a42798",
+      "destination": "/product/cmb-with-pm1",
+      "permanent": true
+    },
+    {
+      "source": "/product/686f999421f08348e8a4279a",
+      "destination": "/product/cm-twin-booster",
+      "permanent": true
+    },
+    {
+      "source": "/product/686f9a7c21f08348e8a4279d",
+      "destination": "/product/scala1",
+      "permanent": true
+    },
+    {
+      "source": "/product/686f9b4b21f08348e8a4279f",
+      "destination": "/product/scala2",
+      "permanent": true
+    },
+    {
+      "source": "/product/686f9c6721f08348e8a427a4",
+      "destination": "/product/cme-booster",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880757f937c06235e96a630",
+      "destination": "/product/cmbe-twin-booster",
+      "permanent": true
+    },
+    {
+      "source": "/product/68807634937c06235e96a632",
+      "destination": "/product/upa",
+      "permanent": true
+    },
+    {
+      "source": "/product/688076d9937c06235e96a634",
+      "destination": "/product/jp-3-42-pm-start",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880779c937c06235e96a636",
+      "destination": "/product/sqe-submersible-booster",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880785b937c06235e96a638",
+      "destination": "/product/smart-sub",
+      "permanent": true
+    },
+    {
+      "source": "/product/68807906937c06235e96a63a",
+      "destination": "/product/sp",
+      "permanent": true
+    },
+    {
+      "source": "/product/688079a2937c06235e96a63c",
+      "destination": "/product/pressure-tank-gt",
+      "permanent": true
+    },
+    {
+      "source": "/product/68807ab9937c06235e96a63e",
+      "destination": "/product/comfort-up",
+      "permanent": true
+    },
+    {
+      "source": "/product/68807d14937c06235e96a640",
+      "destination": "/product/magna3",
+      "permanent": true
+    },
+    {
+      "source": "/product/68807e10937c06235e96a642",
+      "destination": "/product/cm",
+      "permanent": true
+    },
+    {
+      "source": "/product/68807f4c937c06235e96a644",
+      "destination": "/product/ups",
+      "permanent": true
+    },
+    {
+      "source": "/product/68808021937c06235e96a646",
+      "destination": "/product/unilift-cc",
+      "permanent": true
+    },
+    {
+      "source": "/product/688080bd937c06235e96a648",
+      "destination": "/product/unilift-kp",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880814f937c06235e96a64a",
+      "destination": "/product/unilift-ap",
+      "permanent": true
+    },
+    {
+      "source": "/product/688081de937c06235e96a64c",
+      "destination": "/product/unilift-apg-grinder",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880826e937c06235e96a64e",
+      "destination": "/product/sololift2",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880834b937c06235e96a650",
+      "destination": "/product/multilift-mss",
+      "permanent": true
+    },
+    {
+      "source": "/product/68808602937c06235e96a658",
+      "destination": "/product/duolift-apg-seg",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880871c937c06235e96a65a",
+      "destination": "/product/duolift-270",
+      "permanent": true
+    },
+    {
+      "source": "/product/688087f0937c06235e96a65c",
+      "destination": "/product/gidpc-dot",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880887f937c06235e96a65e",
+      "destination": "/product/gidpc-single-phase",
+      "permanent": true
+    },
+    {
+      "source": "/product/6880892a937c06235e96a660",
+      "destination": "/product/gidpc-three-phase",
+      "permanent": true
+    },
+    {
+      "source": "/product/68808a01937c06235e96a662",
+      "destination": "/product/gidpc-pro",
+      "permanent": true
+    },
+    {
+      "source": "/product/68808aee937c06235e96a664",
+      "destination": "/product/dpc-aio",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(products|awards)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
   ]
 }

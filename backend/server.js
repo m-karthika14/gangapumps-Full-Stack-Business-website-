@@ -10,9 +10,19 @@ const leadRoutes = require('./routes/leadRoutes'); // ✅ Step 1: Import lead ro
 
 const app = express();
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+const requireAdmin = require('./middleware/requireAdmin');
+
+// Middleware: only allow the real site (and local dev) to call the API from a browser
+const allowedOrigins = [
+  'https://www.gangapumps.com',
+  'https://gangapumps.com',
+  'http://localhost:5173',
+];
+app.use(cors({ origin: allowedOrigins }));
+app.use(express.json({ limit: '50kb' }));
+
+// Lets the admin dashboard check a key without returning any data
+app.get('/api/admin/verify', requireAdmin, (req, res) => res.status(200).json({ ok: true }));
 
 // Routes
 app.use('/api/products', productRoutes);

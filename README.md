@@ -51,3 +51,17 @@ Performance Optimized
 Built for: Ganga Electricals & Hardware, Bangalore
 
 
+
+## Required environment variables
+
+Backend (Render):
+- `MONGO_URI`: MongoDB Atlas connection string
+- `RESEND_API_KEY`, `FROM_NAME`, `FROM_EMAIL`: lead notification emails
+- `ADMIN_API_KEY`: long random secret. The `/admin` dashboard asks for this key, and the server checks it on every
+  admin request (reading leads, editing products, deleting reviews and leads). Generate one with
+  `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+
+Frontend (Vercel, optional):
+- `VITE_API_URL`: backend base URL ending in `/api` (defaults to the Render URL)
+
+`npm run build` builds the client, then prerenders every route to static HTML (`scripts/prerender.js`) and writes `dist/sitemap.xml` and `dist/404.html`. New routes in `src/App.tsx`, guides in `src/data/guides.ts` and products in `src/data/catalog/grundfos.ts` are picked up automatically. Every page sets its head tags through `src/components/Seo.tsx`.
