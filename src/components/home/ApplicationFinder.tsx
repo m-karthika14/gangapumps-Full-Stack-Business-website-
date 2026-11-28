@@ -10,7 +10,7 @@ const ApplicationFinder = () => (
         Which Grundfos pump do I need?
       </h2>
       <p className="font-inter text-gray-700 mt-3 max-w-3xl">
-        Start from your problem. Each answer lists the Grundfos pumps that fit; we confirm the exact model once we
+        Find your problem below to see the Grundfos pumps that solve it. We will confirm the exact model once we
         know your floors, bathrooms, pipe size and bath fittings.
       </p>
 
@@ -41,7 +41,7 @@ const ApplicationFinder = () => (
 
       <p className="mt-8 font-inter text-gray-700">
         Not sure? <Link to="/pump-selection" className="text-primary font-semibold underline">Send us your building details</Link>{' '}
-        and we will recommend the right model.
+        and we will suggest the right model.
       </p>
     </div>
   </section>

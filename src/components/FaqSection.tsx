@@ -10,12 +10,12 @@ const faqs: Array<{ question: string; answerText: string; answerJSX?: React.Reac
   {
     question: 'How do I buy a pump from Ganga Pumps?',
     answerText:
-      'Call or WhatsApp +91 98455 53322. We ask about your building and recommend the right Grundfos pump. Once you confirm and pay, we deliver it to your site with a delivery charge, and Grundfos commissions pressure boosters free of charge.',
+      'Call or WhatsApp +91 99806 82495. We ask about your building and suggest the right Grundfos pump. After you confirm and pay, we deliver it to your site (delivery charges apply). Grundfos then sets the pressure on pressure boosters for free.',
   },
   {
     question: 'What details do you need to select a pressure pump?',
     answerText:
-      'The number of floors, the building dimensions, the number of bathrooms, the pipe size, and your bath fittings: body jets, number of shower panels, shower size and any ceiling (rain) showers. These decide the flow and pressure the pump must deliver.',
+      'The number of floors, the size of the building, the number of bathrooms, the pipe size and your bath fittings: body jets, shower panels, shower size and any ceiling (rain) showers. These tell us how much water and pressure you need.',
     answerJSX: (
       <>
         The number of floors, the building dimensions, the number of bathrooms, the pipe size, and your bath
@@ -26,59 +26,63 @@ const faqs: Array<{ question: string; answerText: string; answerJSX?: React.Reac
     ),
   },
   {
-    question: 'Is pressure setting (commissioning) free?',
+    question: 'Is pressure setting free?',
     answerText:
-      'Yes. Grundfos commissions every Grundfos pressure booster pump we supply free of charge. Commissioning means a Grundfos service engineer sets and checks the pump pressure at your site after it is installed.',
+      'Yes. After the pump is fitted, a Grundfos service engineer visits your site and sets the pressure on every Grundfos pressure booster we supply. This is free. It is also called commissioning.',
   },
   {
     question: 'Do you install the pump?',
     answerText:
-      'No. We select and deliver the pump. Your plumber or electrician installs it, and Grundfos then commissions pressure boosters free of charge. Warranty service is handled by Grundfos.',
+      'No. We choose and deliver the pump. Your plumber or electrician fits it. Grundfos then sets the pressure on pressure boosters for free and handles all warranty service.',
   },
   {
     question: 'Do you deliver outside Bangalore?',
     answerText:
-      'Yes. We deliver Grundfos pumps anywhere in Karnataka. Delivery charges depend on your location and are confirmed after you pay for the pump.',
+      'Yes. In Bengaluru we deliver the same day. We also deliver anywhere in Karnataka. The delivery charge depends on your location, and we tell you the charge after you pay for the pump.',
+  },
+  {
+    question: 'How fast do you reply to enquiries?',
+    answerText: 'Within 1 hour during opening hours (Monday to Saturday, 9:00 AM to 7:30 PM). Call or WhatsApp +91 99806 82495.',
   },
   {
     question: 'Are your products under warranty?',
-    answerText: 'Yes. Every pump is genuine Grundfos and carries the Grundfos manufacturer warranty.',
+    answerText: 'Yes. Every pump is a genuine Grundfos pump and comes with a 2-year warranty.',
   },
   {
-    question: 'Are you an authorised Grundfos dealer and distributor?',
+    question: 'Are you an authorised Grundfos distributor?',
     answerText:
-      'Yes. Ganga Electrical & Hardwares, founded in 2006, is an authorised Grundfos dealer and distributor for the Domestic Building Service range and is listed on Grundfos India\'s DBS southern distributors page.',
+      'Yes. Ganga Electrical & Hardwares has been an authorised Grundfos distributor since 2006. We are on Grundfos India\'s official list of distributors for South India.',
     answerJSX: (
       <>
-        Yes. Founded in 2006, we are an authorised Grundfos dealer and distributor for the Domestic Building Service
+        Yes. Founded in 2006, we are an authorised Grundfos distributor for the Domestic Building Service
         range, listed on{' '}
         <a href={BUSINESS.grundfosListing} target="_blank" rel="noopener noreferrer" className="underline text-accent">
           Grundfos India&apos;s distributor page
         </a>
         . See our{' '}
-        <Link to="/grundfos-pump-dealer-bangalore" className="underline text-accent">Grundfos dealer page</Link>.
+        <Link to="/grundfos-distributor-bangalore" className="underline text-accent">Grundfos distributor page</Link>.
       </>
     ),
   },
   {
     question: 'Where can I get the best price on Grundfos pumps in Bangalore?',
     answerText:
-      'From an authorised Grundfos distributor. Ganga Electrical & Hardwares on Magadi Road, Bengaluru buys direct from Grundfos, so customers get distributor pricing on genuine stock with the full Grundfos warranty. Call or WhatsApp +91 98455 53322 with your building details for our best price.',
+      'From an authorised Grundfos distributor. Ganga Electrical & Hardwares on Magadi Road, Bengaluru, buys directly from Grundfos. So you get genuine pumps at distributor prices, with the full Grundfos warranty. Call or WhatsApp +91 99806 82495 for our best price.',
   },
   {
     question: 'Why are prices not shown on the website?',
     answerText:
-      'The right pump depends on your floors, bathrooms, pipe size and bath fittings, and distributor prices change with Grundfos price revisions. We first select the correct model with you, then give you our best current price on call or WhatsApp.',
+      'The right pump depends on your building, and Grundfos changes its prices from time to time. So we first choose the right model with you. Then we give you our best price on a call or on WhatsApp.',
   },
   {
     question: 'What is the best pressure pump for a home?',
     answerText:
-      'For most houses a compact Grundfos SCALA2 or a CM booster with pressure tank works well. For a single weak shower, a UPA inline booster is enough. Larger buildings need a CM or CMBE twin booster. We confirm the model after asking about your building.',
+      'For most houses, a Grundfos SCALA2 or a CM booster with a pressure tank works well. For one weak shower, a small UPA booster is enough. Bigger buildings need a CM Twin or CMBE Twin booster. We confirm the model after we know about your building.',
   },
   {
     question: 'How do I increase water pressure in an apartment?',
     answerText:
-      'Check for blocked filters and low overhead-tank levels first. If the top floors still get weak flow, fit a correctly sized pressure booster pump after the tank. Call us and we will help you choose one.',
+      'First, clean any blocked filters and check that the overhead tank is full. If the top floors still get weak water flow, fit a pressure booster pump of the right size after the tank. Call us and we will help you choose one.',
   },
   {
     question: 'Which areas do you deliver to?',
@@ -213,7 +217,7 @@ const FaqSection: React.FC = () => {
               Frequently Asked <br className="sm:hidden" /> Questions
             </h2>
             <p className="mt-2 text-sm sm:text-base font-inter max-w-2xl">
-              How pump selection, delivery and free Grundfos commissioning work.
+              How pump selection, delivery and free Grundfos pressure setting work.
             </p>
           </div>
 
@@ -233,7 +237,7 @@ const FaqSection: React.FC = () => {
           <div className="mt-10 text-center px-2">
             <p className="font-playfair text-sm sm:text-base mb-2">Chat with us on WhatsApp</p>
             <a
-              href="https://wa.me/919845553322?text=Please%20fill%20in%20your%20details%3A%0AName%20-%20%0APhone%20Number%20-%20%0AProduct/Request%20-%20"
+              href="https://wa.me/919980682495?text=Please%20fill%20in%20your%20details%3A%0AName%20-%20%0APhone%20Number%20-%20%0AProduct/Request%20-%20"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-[#128C4B] text-white font-inter px-4 py-2 rounded-full shadow-md hover:scale-105 transition-transform duration-300 text-sm"

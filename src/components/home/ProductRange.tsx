@@ -88,8 +88,8 @@ interface Props {
 
 // The complete Grundfos domestic range, grouped like the Grundfos catalogue.
 const ProductRange = ({
-  heading = 'The complete Grundfos domestic range',
-  intro = `All ${GRUNDFOS_PRODUCTS.length} products in the Grundfos Domestic Building Service catalogue, grouped by what they do.`,
+  heading = 'All our Grundfos pumps',
+  intro = `All ${GRUNDFOS_PRODUCTS.length} pumps from the Grundfos home and building range, grouped by what they do.`,
 }: Props) => {
   const [active, setActive] = useState<CategoryId | 'all'>('all');
   const visible = active === 'all' ? CATEGORIES : CATEGORIES.filter((c) => c.id === active);

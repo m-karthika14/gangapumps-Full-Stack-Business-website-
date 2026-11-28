@@ -12,7 +12,7 @@ import { howToBuySchema } from '../data/process';
 const SELECTION_FAQS = [
   { q: 'Why do you need my bath fittings?', a: 'Rain showers, body jets and shower panels use far more water than a standard shower. They decide the flow the pump must deliver, so they change which Grundfos model is right.' },
   { q: 'What if I do not know my pipe size?', a: 'Choose "Not sure". Your plumber can tell you, or we can work from photos of the pipes at the overhead tank sent on WhatsApp.' },
-  { q: 'How soon will you reply?', a: 'During opening hours (Tuesday to Saturday, 9:00 AM to 7:30 PM) we usually call back the same day with a recommended model and our best price.' },
+  { q: 'How soon will you reply?', a: 'Within 1 hour during opening hours (Monday to Saturday, 9:00 AM to 7:30 PM). We call you back with the right model and our best price.' },
   { q: 'Is there any charge for pump selection?', a: 'No. Pump selection is free. You pay only for the pump and the delivery charge to your location.' },
 ];
 

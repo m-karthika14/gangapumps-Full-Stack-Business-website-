@@ -41,10 +41,10 @@ const OurClients = () => {
               className="text-4xl sm:text-5xl font-bold font-playfair mb-4 tracking-tight"
               style={{ color: '#0e324c' }}
             >
-              <Link to="/submersible-pumps-bangalore" className="no-underline text-inherit">Trusted Pump Suppliers in Bangalore</Link>
+              Trusted by 10,000+ customers since 2006
             </h2>
             <p className="text-lg text-dark mb-6 font-inter max-w-xl leading-relaxed">
-              We help you pick the right Grundfos pump over the phone, deliver it to your site anywhere in Karnataka, and Grundfos commissions every pressure booster free of charge. Trusted by 10,000+ customers since 2006.
+              We help you choose the right Grundfos pump on a phone call and deliver it to your site anywhere in Karnataka. Grundfos then sets the pressure on every pressure booster for free.
             </p>
             <Link
   to="/about"
@@ -95,7 +95,7 @@ const OurClients = () => {
           </div>
         </div>
 
-        {/* Authorised Dealers Section */}
+        {/* Authorised Distributor Section */}
         <div className="mt-12 px-4 md:px-12">
           <div className="flex flex-col md:flex-row items-start justify-between gap-1 md:gap-24">
             {/* Left - Text */}
@@ -104,19 +104,19 @@ const OurClients = () => {
                 className="text-4xl sm:text-5xl font-bold font-playfair mb-4 tracking-tight"
                 style={{ color: '#0e324c' }}
               >
-                Authorised Grundfos Dealer &amp; Distributor
+                Authorised Grundfos Distributor
               </h2>
               <p className="text-base sm:text-lg text-dark font-inter leading-relaxed">
-                Founded in 2006, we are an authorised dealer and distributor for Grundfos's Domestic Building Service range, so our customers get distributor pricing. We are listed on{' '}
+                We have been an authorised Grundfos distributor since 2006, so you get genuine Grundfos pumps at distributor prices. You can find us on{' '}
                 <a
                   href="https://www.grundfos.com/in/contact/where-to-buy/DBS-regional-distributors-list/DBS-southern-distributors"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent underline"
                 >
-                  Grundfos India's official distributor page
+                  Grundfos India&apos;s official distributor list
                 </a>
-                . Winner of the All India Highest Growth Award.
+                . We have also won the All India Highest Growth Award from Grundfos.
               </p>
             </div>
 

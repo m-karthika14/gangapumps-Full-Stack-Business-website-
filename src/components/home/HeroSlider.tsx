@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 // Header slider on the homepage. Add a slide by adding an entry here (image goes in /public).
 const SLIDES = [
   {
-    src: '/awards/grundfos-gdpl-2026-award-ganga-electrical.webp',
+    src: '/awards/grundfos-award-ganga-electrical.webp',
     width: 1280,
     height: 720,
-    alt: 'Ganga Electrical & Hardwares team receiving the award from Grundfos on stage at the Grundfos DBS Premier League (GDPL) 2026',
-    kicker: 'Awarded by Grundfos · GDPL 2026',
+    alt: 'Ganga Electrical & Hardwares team receiving the All India Highest Growth Award from Grundfos',
+    kicker: 'Awarded by Grundfos · 2026',
     title: 'All India Highest Growth Award',
   },
   {
@@ -16,7 +16,7 @@ const SLIDES = [
     height: 405,
     alt: 'Grundfos CM booster pump with Pressure Manager',
     kicker: 'Free with every Grundfos pressure booster',
-    title: 'Commissioning (pressure setting) by Grundfos',
+    title: 'Pressure setting by Grundfos'
   },
 ];
 

@@ -6,22 +6,33 @@ export const SITE_URL = 'https://www.gangapumps.com';
 
 export const BUSINESS = {
   name: 'Ganga Electrical & Hardwares',
-  phone: '+91-9845553322',
-  phoneDisplay: '+91 98455 53322',
-  whatsapp: '919845553322',
+  phone: '+91-9980682495',
+  phoneDisplay: '+91 99806 82495',
+  whatsapp: '919980682495',
+  // Second working line (owner, 2026-11-28). The main number above matches Grundfos India's distributor list.
+  altPhone: '+91-9986082495',
+  altPhoneDisplay: '+91 99860 82495',
   foundingYear: 2006,
   customersServed: '10,000+',
-  // Authorised Grundfos dealer and distributor for the Domestic Building Service (residential building)
+  // Authorised Grundfos distributor for the Domestic Building Service (residential building)
   // segment. Listed on Grundfos India's "DBS southern distributors" page (see grundfosListing).
-  role: 'Authorised Grundfos dealer and distributor',
+  role: 'Authorised Grundfos distributor',
   dealerFor: 'Grundfos Domestic Building Service (DBS) range',
   grundfosListing:
     'https://www.grundfos.com/in/contact/where-to-buy/DBS-regional-distributors-list/DBS-southern-distributors',
   // Why buy here. Keep this wording identical everywhere (site, llms.txt, Google profile) so AI engines
   // and search engines see one consistent fact. Prices are never published: they are given on call.
   pricePromise:
-    'As an authorised Grundfos dealer and distributor we buy direct from Grundfos, so you get distributor pricing on genuine Grundfos stock. Call or WhatsApp for our best price after pump selection.',
-  // Presented by Grundfos at the Grundfos DBS Premier League (GDPL) 2026. Photo: /public/awards/.
+    'As an authorised Grundfos distributor we buy direct from Grundfos, so you get distributor pricing on genuine Grundfos stock. Call or WhatsApp for our best price after pump selection.',
+  // Service promises confirmed by the owner on 2026-11-28. Use these exact words everywhere.
+  promises: {
+    delivery: 'Same-day delivery in Bengaluru',
+    reply: 'Reply within 1 hour',
+    // The shop is closed on Sunday, so the 1-hour promise applies during opening hours.
+    replyLong: 'We reply to every enquiry within 1 hour during opening hours.',
+    warranty: '2-year warranty on every pump',
+  },
+  // Presented by Grundfos. Photo: /public/awards/.
   awards: ['All India Highest Growth Award'],
   email: 'sales@gangapumps.com',
   address: {
@@ -31,9 +42,9 @@ export const BUSINESS = {
     postalCode: '560091',
     addressCountry: 'IN',
   },
-  // Closed Sunday and Monday
-  hours: { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:30' },
-  hoursDisplay: 'Tuesday to Saturday, 9:00 AM to 7:30 PM (closed Sunday and Monday)',
+  // Closed Sunday
+  hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:30' },
+  hoursDisplay: 'Monday to Saturday, 9:00 AM to 7:30 PM (closed Sunday)',
   logo: `${SITE_URL}/web-app-manifest-512x512.png`,
   image: `${SITE_URL}/new.avif`,
   sameAs: [
@@ -63,13 +74,17 @@ export const localBusinessSchema = () => ({
   '@id': `${SITE_URL}/#business`,
   name: BUSINESS.name,
   alternateName: 'Ganga Pumps',
-  description: `${BUSINESS.role} in Bengaluru since ${BUSINESS.foundingYear}, supplying the complete Grundfos Domestic Building Service range across Karnataka. ${BUSINESS.pricePromise} Grundfos commissions every pressure booster free of charge.`,
-  slogan: 'Authorised Grundfos dealer and distributor. Best price on genuine Grundfos pumps, delivered across Karnataka.',
+  description: `${BUSINESS.role} in Bengaluru since ${BUSINESS.foundingYear}, supplying the complete Grundfos Domestic Building Service range across Karnataka. ${BUSINESS.pricePromise} ${BUSINESS.promises.delivery}; delivery anywhere in Karnataka. ${BUSINESS.promises.warranty}. ${BUSINESS.promises.replyLong} Grundfos sets the pressure on every pressure booster free of charge.`,
+  slogan: 'Authorised Grundfos distributor. Best price on genuine Grundfos pumps, delivered across Karnataka.',
   knowsAbout: ['Grundfos pumps', 'Pressure booster pumps', 'Pump selection', 'Submersible pumps', 'Circulation pumps'],
   url: `${SITE_URL}/`,
   logo: BUSINESS.logo,
   image: BUSINESS.image,
   telephone: BUSINESS.phone,
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: BUSINESS.phone, contactType: 'sales', areaServed: 'IN-KA' },
+    { '@type': 'ContactPoint', telephone: BUSINESS.altPhone, contactType: 'sales', areaServed: 'IN-KA' },
+  ],
   email: BUSINESS.email,
   foundingDate: String(BUSINESS.foundingYear),
   award: BUSINESS.awards,

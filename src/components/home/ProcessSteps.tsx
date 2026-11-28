@@ -8,11 +8,11 @@ const ProcessSteps = () => (
   <section aria-labelledby="process-heading" className="bg-dark py-16 sm:py-20 text-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 id="process-heading" className="font-playfair text-3xl sm:text-4xl font-bold">
-        How buying a pump from us works
+        How to buy a pump from us
       </h2>
       <p className="font-inter text-[#D9E3F0] mt-3 max-w-3xl">
-        Five steps from your first call to a commissioned pump. Pressure setting (commissioning) of every Grundfos
-        pressure booster is done by Grundfos free of charge.
+        Five simple steps, from your first call to a working pump. Grundfos sets the pressure on every Grundfos
+        pressure booster for free.
       </p>
 
       <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">

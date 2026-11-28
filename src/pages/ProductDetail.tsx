@@ -14,6 +14,7 @@ import CmModelTable from '../components/home/CmModelTable';
 import NotFound from './NotFound';
 import Seo, { breadcrumbSchema as crumbs, faqSchema } from '../components/Seo';
 import { PROCESS_STEPS } from '../data/process';
+import QuickQuote from '../components/QuickQuote';
 
 /** Trim to a word boundary so meta descriptions stay within 160 characters. */
 const clip = (t: string, max = 158) => (t.length <= max ? t : t.slice(0, t.lastIndexOf(' ', max)).replace(/[,;:]$/, '') + '.');
@@ -42,7 +43,7 @@ const ProductDetail = () => {
   const faqs = [
     {
       q: `Where can I buy the ${name} in Bangalore?`,
-      a: `From ${BUSINESS.name}, an authorised Grundfos dealer and distributor on Magadi Road, Bengaluru. Call or WhatsApp ${BUSINESS.phoneDisplay} for our best price; we deliver anywhere in Karnataka.`,
+      a: `From ${BUSINESS.name}, an authorised Grundfos distributor on Magadi Road, Bengaluru. Call or WhatsApp ${BUSINESS.phoneDisplay} for our best price; we deliver anywhere in Karnataka.`,
     },
     {
       q: `What is the ${name} used for?`,
@@ -179,9 +180,10 @@ const ProductDetail = () => {
               <p className="font-inter text-dark text-lg font-semibold">Call for our best price</p>
               <p className="font-inter text-sm text-gray-600 mt-1">Distributor pricing from an authorised Grundfos distributor.</p>
               <ul className="font-inter text-sm text-gray-700 mt-4 space-y-1.5">
-                <li>Genuine Grundfos, manufacturer warranty</li>
-                <li>Delivery anywhere in Karnataka (charges apply)</li>
-                {product.category === 'pressure-boosting' && <li>Free commissioning by Grundfos</li>}
+                <li>Genuine Grundfos pump with a 2-year warranty</li>
+                <li>Same-day delivery in Bengaluru; delivery anywhere in Karnataka (charges apply)</li>
+                <li>We reply within 1 hour during opening hours</li>
+                {product.category === 'pressure-boosting' && <li>Free pressure setting by Grundfos</li>}
               </ul>
               <div className="mt-6 flex flex-col gap-3">
                 <a
@@ -208,6 +210,10 @@ const ProductDetail = () => {
             </div>
           </aside>
         </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <QuickQuote product={name} />
       </div>
 
       {product.models && <div className="mt-16"><CmModelTable detailed /></div>}
