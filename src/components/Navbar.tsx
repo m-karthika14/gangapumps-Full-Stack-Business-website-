@@ -28,7 +28,7 @@ const Navbar = () => {
     { name: 'Pump Selection', path: '/pump-selection' },
     { name: 'Reviews', path: '/reviews' },
     { name: 'About us', path: '/about' },
-    { name: 'Blog', path: '/blogs' },
+    { name: 'Guides', path: '/blogs' },
     { name: 'Contact', path: '/contact' }
   ];
 

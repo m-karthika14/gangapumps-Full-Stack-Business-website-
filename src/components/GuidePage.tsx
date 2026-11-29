@@ -15,9 +15,10 @@ const GuidePage = ({ guide: g }: { guide: Guide }) => {
   const url = `${SITE_URL}${g.path}`;
   const products = (g.products ?? []).map((s) => findProduct(s)).filter(Boolean) as CatalogProduct[];
   const isArticle = !!g.article;
-  const crumbs = isArticle
-    ? [{ name: 'Blog', path: '/blogs' }, { name: g.breadcrumb, path: g.path }]
-    : [{ name: g.breadcrumb, path: g.path }];
+  const crumbs =
+    isArticle || g.hub
+      ? [{ name: 'Pump guides', path: '/blogs' }, { name: g.breadcrumb, path: g.path }]
+      : [{ name: g.breadcrumb, path: g.path }];
 
   const pageSchema = {
     '@context': 'https://schema.org',
@@ -71,6 +72,12 @@ const GuidePage = ({ guide: g }: { guide: Guide }) => {
           By {BUSINESS.name}, authorised Grundfos distributor since {BUSINESS.foundingYear} ·{' '}
           {isArticle ? 'Updated' : 'Last updated'} <time dateTime={dateText}>{dateLabel}</time>
         </p>
+        {g.quickAnswer && (
+          <aside aria-label="Quick answer" className="speakable mt-6 rounded-2xl border-l-4 border-accent bg-cream/70 px-5 py-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">Quick answer</p>
+            <p className="mt-1 text-lg font-semibold text-dark leading-snug">{g.quickAnswer}</p>
+          </aside>
+        )}
         <div className="speakable mt-5 space-y-3 text-lg text-gray-800 leading-relaxed">
           {g.intro.map((t) => (
             <p key={t.slice(0, 40)}>{t}</p>
@@ -148,6 +155,13 @@ const GuidePage = ({ guide: g }: { guide: Guide }) => {
             )}
           </section>
         ))}
+
+        {g.verdict && (
+          <section aria-labelledby="guide-verdict" className="mt-12 rounded-2xl bg-dark text-white p-6">
+            <h2 id="guide-verdict" className="font-playfair text-2xl font-bold text-accent">Our verdict</h2>
+            <p className="speakable mt-3 text-lg leading-relaxed">{g.verdict}</p>
+          </section>
+        )}
 
         {products.length > 0 && (
           <section className="mt-12" aria-labelledby="guide-products">

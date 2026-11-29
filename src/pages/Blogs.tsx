@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import Seo, { breadcrumbSchema, faqSchema } from '../components/Seo';
 import FaqList from '../components/FaqList';
 import ContactBand from '../components/home/ContactBand';
-import { POSTS } from '../data/guides';
+import { POSTS, type Guide } from '../data/guides';
+import { COMPARISONS, HELP_GUIDES, SUPPORT_PAGES } from '../data/guides2';
 import { SITE_URL, webPageSchema } from '../data/business';
 
 const blogSchema = {
@@ -12,6 +13,7 @@ const blogSchema = {
   name: 'Ganga Pumps blog: Grundfos pump guides',
   url: `${SITE_URL}/blogs`,
   publisher: { '@id': `${SITE_URL}/#business` },
+  hasPart: [...COMPARISONS, ...HELP_GUIDES, ...SUPPORT_PAGES].map((g) => ({ '@type': 'WebPage', name: g.h1, url: `${SITE_URL}${g.path}` })),
   blogPost: POSTS.map((p) => ({
     '@type': 'BlogPosting',
     headline: p.h1,
@@ -24,6 +26,12 @@ const blogSchema = {
 const BLOG_FAQS = [
   { q: 'Who writes these guides?', a: 'The team at Ganga Electrical & Hardwares, an authorised Grundfos distributor in Bengaluru since 2006, based on the questions customers ask on pump-selection calls.' },
   { q: 'Can you help me choose a pump after reading?', a: 'Yes. Call or WhatsApp +91 99806 82495, or send the pump selection form, and we recommend the right Grundfos model with our best price.' },
+];
+
+const GROUPS: Array<{ id: string; title: string; intro: string; items: Guide[] }> = [
+  { id: 'compare', title: 'Compare Grundfos models', intro: 'Side-by-side tables and a clear verdict.', items: COMPARISONS },
+  { id: 'help', title: 'Solve a pump problem', intro: 'Find your problem, see the cause and the right pump.', items: HELP_GUIDES },
+  { id: 'buying-help', title: 'Buying, delivery and warranty', intro: 'How buying from an authorised distributor works.', items: SUPPORT_PAGES },
 ];
 
 const Blogs = () => (
@@ -61,6 +69,23 @@ const Blogs = () => (
           </article>
         ))}
       </div>
+      {GROUPS.map((g) => (
+        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="mt-14">
+          <h2 id={`${g.id}-h`} className="font-playfair text-2xl sm:text-3xl font-bold">{g.title}</h2>
+          <p className="mt-1 text-gray-600">{g.intro}</p>
+          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((p) => (
+              <li key={p.path}>
+                <Link to={p.path} className="block h-full rounded-xl border-l-4 border-accent bg-cream/60 p-4 hover:bg-cream">
+                  <span className="font-semibold text-dark">{p.h1}</span>
+                  {p.quickAnswer && <span className="mt-1 block text-sm text-gray-600">{p.quickAnswer}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
       <FaqList faqs={BLOG_FAQS} className="mt-14" />
     </div>
     <ContactBand />

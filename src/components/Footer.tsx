@@ -20,7 +20,9 @@ const GUIDE_LINKS = [
   { to: '/booster-pump-for-building', text: 'Booster pump for buildings' },
   { to: '/grundfos-pressure-pumps', text: 'Grundfos pressure pumps' },
   { to: '/submersible-pumps-bangalore', text: 'Submersible & borewell pumps' },
-  { to: '/blogs', text: 'Pump guides' },
+  { to: '/blogs', text: 'All pump guides' },
+  { to: '/grundfos-warranty-service-bangalore', text: 'Warranty and service' },
+  { to: '/delivery-karnataka', text: 'Delivery across Karnataka' },
 ];
 
 const Footer = () => {

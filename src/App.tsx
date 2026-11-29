@@ -13,6 +13,7 @@ import NotFound from './pages/NotFound';
 import Awards from './pages/Awards';
 import GuidePage from './components/GuidePage';
 import { GUIDES, POSTS } from './data/guides';
+import { COMPARISONS, HELP_GUIDES, SUPPORT_PAGES } from './data/guides2';
 import PumpSelection from './pages/PumpSelection';
 import Footer from './components/Footer';
 import StickyWhatsAppButton from './components/StickyWhatsAppButton';
@@ -35,7 +36,7 @@ function App() {
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/products" element={<Products />} />
-                  {[...GUIDES, ...POSTS].map((g) => (
+                  {[...GUIDES, ...POSTS, ...COMPARISONS, ...HELP_GUIDES, ...SUPPORT_PAGES].map((g) => (
                     <Route key={g.path} path={g.path} element={<GuidePage guide={g} />} />
                   ))}
                   <Route path="/awards" element={<Awards />} />
