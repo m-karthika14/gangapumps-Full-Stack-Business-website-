@@ -34,6 +34,12 @@ export interface Guide {
   article?: { published: string; modified: string };
   /** Last content update for non-blog pages (YYYY-MM-DD) */
   updated?: string;
+  /** One- or two-sentence answer shown in the "Quick answer" box at the top */
+  quickAnswer?: string;
+  /** Comparison pages: the closing recommendation shown in the "Our verdict" box */
+  verdict?: string;
+  /** Guides listed under "Pump guides" (/blogs) get that page as their breadcrumb parent */
+  hub?: 'compare' | 'help' | 'support';
 }
 
 const UPDATED = '2026-11-28';

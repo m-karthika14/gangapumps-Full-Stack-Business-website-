@@ -15,9 +15,16 @@ import NotFound from './NotFound';
 import Seo, { breadcrumbSchema as crumbs, faqSchema } from '../components/Seo';
 import { PROCESS_STEPS } from '../data/process';
 import QuickQuote from '../components/QuickQuote';
+import { GUIDES, POSTS } from '../data/guides';
+import { COMPARISONS, HELP_GUIDES } from '../data/guides2';
 
 /** Trim to a word boundary so meta descriptions stay within 160 characters. */
-const clip = (t: string, max = 158) => (t.length <= max ? t : t.slice(0, t.lastIndexOf(' ', max)).replace(/[,;:]$/, '') + '.');
+/** Build a 120-160 character meta description from whole sentences (never cut mid-sentence). */
+const metaDescription = (lead: string, extras: string[], max = 160) => {
+  let out = lead;
+  for (const e of extras) if (`${out} ${e}`.length <= max) out = `${out} ${e}`;
+  return out;
+};
 
 // Product pages come from the Grundfos catalogue in src/data/catalog/grundfos.ts.
 // If the (optional) backend also has this product, its photo is shown.
@@ -37,9 +44,16 @@ const ProductDetail = () => {
   const url = `${SITE_URL}/product/${product.slug}`;
   const name = `Grundfos ${product.shortName}`;
   const isBooster = product.category === 'pressure-boosting';
-  const longTitle = `${name}: Specs & Best Price | Ganga Pumps`;
-  const title = longTitle.length <= 60 ? longTitle : `${name} | Ganga Pumps Bengaluru`;
-  const description = clip(`${name}: ${product.tagline.toLowerCase()}. Buy from an authorised Grundfos distributor in Bengaluru with delivery across Karnataka.`);
+  const longTitle = `${name} in Bangalore | Ganga Pumps`;
+  const title = longTitle.length <= 60 ? longTitle : `${name} | Ganga Pumps`;
+  // Every guide that recommends this pump, for internal links
+  const guides = [...COMPARISONS, ...HELP_GUIDES, ...GUIDES, ...POSTS].filter((g) => g.products?.includes(product.slug));
+  const description = metaDescription(`${name}: ${product.tagline}.`, [
+    'Authorised Grundfos distributor in Bengaluru.',
+    'Same-day delivery in Bengaluru.',
+    '2-year warranty.',
+    'Call for our best price.',
+  ]);
   const faqs = [
     {
       q: `Where can I buy the ${name} in Bangalore?`,
@@ -115,6 +129,15 @@ const ProductDetail = () => {
             <p className="font-inter text-accent font-semibold">{category.name}</p>
             <h1 className="font-playfair text-3xl sm:text-4xl font-bold text-dark mt-1">{product.name}</h1>
             <p className="speakable font-inter text-lg text-gray-700 mt-4 leading-relaxed">{product.summary}</p>
+
+            <aside aria-label="Where to buy" className="speakable mt-6 rounded-2xl border-l-4 border-accent bg-cream/70 px-5 py-4 font-inter">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">Where to buy in Bangalore</p>
+              <p className="mt-1 text-dark font-semibold leading-snug">
+                Buy the {name} from {BUSINESS.name}, an authorised Grundfos distributor on Magadi Road, Bengaluru.
+                Same-day delivery in Bengaluru, delivery across Karnataka and a 2-year warranty. Call or WhatsApp{' '}
+                {BUSINESS.phoneDisplay}.
+              </p>
+            </aside>
 
             <h2 className="font-playfair text-2xl font-bold text-dark mt-10">Is the {name} right for you?</h2>
             <p className="font-inter text-gray-700 mt-3 leading-relaxed">
@@ -242,6 +265,21 @@ const ProductDetail = () => {
           ))}
         </div>
       </section>
+
+      {guides.length > 0 && (
+        <section aria-labelledby="guides-heading" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 font-inter">
+          <h2 id="guides-heading" className="font-playfair text-2xl font-bold text-dark">Guides that mention the {name}</h2>
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {guides.slice(0, 6).map((g) => (
+              <li key={g.path}>
+                <Link to={g.path} className="block rounded-lg border-l-4 border-accent bg-cream/60 p-4 hover:bg-cream text-dark font-semibold">
+                  {g.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
