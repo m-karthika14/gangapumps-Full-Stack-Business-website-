@@ -16,7 +16,7 @@ const FAQS = [
   },
   {
     q: 'Where can I get the best price on Grundfos pumps in Bangalore?',
-    a: `From an authorised Grundfos distributor. ${BUSINESS.name} buys directly from Grundfos. So you get genuine pumps at distributor prices, with the full Grundfos warranty. Call or WhatsApp ${BUSINESS.phoneDisplay} for our best price.`,
+    a: `From an authorised Grundfos distributor. ${BUSINESS.name} buys directly from Grundfos. So you get genuine pumps at distributor prices, with the full Grundfos warranty. Call ${BUSINESS.phoneDisplay} or WhatsApp ${BUSINESS.whatsappDisplay} for our best price.`,
   },
   {
     q: 'Why are prices not listed online?',

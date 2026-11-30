@@ -57,7 +57,7 @@ const ProductDetail = () => {
   const faqs = [
     {
       q: `Where can I buy the ${name} in Bangalore?`,
-      a: `From ${BUSINESS.name}, an authorised Grundfos distributor on Magadi Road, Bengaluru. Call or WhatsApp ${BUSINESS.phoneDisplay} for our best price; we deliver anywhere in Karnataka.`,
+      a: `From ${BUSINESS.name}, an authorised Grundfos distributor on Magadi Road, Bengaluru. Call ${BUSINESS.phoneDisplay} or WhatsApp ${BUSINESS.whatsappDisplay} for our best price; we deliver anywhere in Karnataka.`,
     },
     {
       q: `What is the ${name} used for?`,
@@ -134,8 +134,8 @@ const ProductDetail = () => {
               <p className="text-xs font-bold uppercase tracking-wider text-primary">Where to buy in Bangalore</p>
               <p className="mt-1 text-dark font-semibold leading-snug">
                 Buy the {name} from {BUSINESS.name}, an authorised Grundfos distributor on Magadi Road, Bengaluru.
-                Same-day delivery in Bengaluru, delivery across Karnataka and a 2-year warranty. Call or WhatsApp{' '}
-                {BUSINESS.phoneDisplay}.
+                Same-day delivery in Bengaluru, delivery across Karnataka and a 2-year warranty. Call {BUSINESS.phoneDisplay} or WhatsApp{' '}
+                {BUSINESS.whatsappDisplay}.
               </p>
             </aside>
 

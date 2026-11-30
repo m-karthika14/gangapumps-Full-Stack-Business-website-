@@ -108,7 +108,7 @@ const FAQ_INSTALL = {
 };
 const FAQ_PRICE = {
   q: 'What is the price of a Grundfos pressure pump?',
-  a: 'It depends on the model your building needs. As an authorised Grundfos distributor we give distributor pricing: call or WhatsApp +91 99860 82495 with your floors, bathrooms and fittings for our best current price.',
+  a: 'It depends on the model your building needs. As an authorised Grundfos distributor we give distributor pricing: call +91 98455 53322 or WhatsApp +91 99860 82495 with your floors, bathrooms and fittings for our best current price.',
 };
 
 // ---------- hub and landing pages ----------
@@ -474,7 +474,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: 'What is the price of a Grundfos borewell pump?',
-        a: 'It depends on the borewell depth, water level and yield. Share those details on call or WhatsApp (+91 99860 82495) and we give our distributor price for the right SP model.',
+        a: 'It depends on the borewell depth, water level and yield. Share those details on call (+91 98455 53322) or WhatsApp (+91 99860 82495) and we give our distributor price for the right SP model.',
       },
       {
         q: 'Do you install borewell pumps?',
@@ -645,7 +645,7 @@ export const POSTS: Guide[] = [
     products: ['scala2', 'scala1', 'cm-domestic-pressure-booster'],
     howTo: true,
     faqs: [
-      { q: 'What is the price of the Grundfos SCALA2?', a: 'Call or WhatsApp +91 99860 82495 for our current distributor price. We confirm SCALA2 is right for your house first.' },
+      { q: 'What is the price of the Grundfos SCALA2?', a: 'Call +91 98455 53322 or WhatsApp +91 99860 82495 for our current distributor price. We confirm SCALA2 is right for your house first.' },
       FAQ_COMMISSION,
       FAQ_INSTALL,
     ],
