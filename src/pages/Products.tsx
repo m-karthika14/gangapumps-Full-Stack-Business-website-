@@ -12,7 +12,7 @@ import FaqList from '../components/FaqList';
 const PRODUCT_FAQS = [
   { q: 'Which Grundfos pump do I need?', a: 'It depends on the job: UPA for one weak shower, SCALA2 or a CM booster for a whole house, CM Twin or CMBE Twin for apartment buildings, SP for borewells and SmART SUB for sump-to-tank filling. Send your building details and we confirm the model.' },
   { q: 'Do you sell brands other than Grundfos?', a: 'No. Ganga Electrical & Hardwares is an authorised Grundfos distributor and sells only genuine Grundfos Domestic Building Service products.' },
-  { q: 'Why are prices not shown?', a: 'The right model depends on your building, and Grundfos revises prices from time to time. We select the pump with you first, then give our best distributor price on call or WhatsApp (+91 99806 82495).' },
+  { q: 'Why are prices not shown?', a: 'The right model depends on your building, and Grundfos revises prices from time to time. We select the pump with you first, then give our best distributor price on call or WhatsApp (+91 99860 82495).' },
   { q: 'Do you deliver outside Bangalore?', a: 'Yes. We deliver to any address in Karnataka after payment. Delivery charges depend on the location.' },
 ];
 

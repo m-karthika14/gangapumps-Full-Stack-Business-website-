@@ -131,7 +131,7 @@ const About = () => {
 
             <div className="flex flex-col lg:flex-row justify-between items-start gap-12 text-center relative z-10">
               {[
-                { number: '01', icon: '📞', title: 'Call us', desc: 'Call or WhatsApp +91 99806 82495, or send the pump selection form.' },
+                { number: '01', icon: '📞', title: 'Call us', desc: 'Call or WhatsApp +91 99860 82495, or send the pump selection form.' },
                 { number: '02', icon: '📐', title: 'Pump selection', desc: 'We ask about floors, building size, bathrooms, pipe size and bath fittings, then recommend the right Grundfos model.' },
                 { number: '03', icon: '💳', title: 'Confirm and pay', desc: 'You confirm the pump and pay. We then quote the delivery charge to your location.' },
                 { number: '04', icon: '🚚', title: 'Delivery to your site', desc: 'We deliver to your address anywhere in Karnataka. Delivery charges apply.' },

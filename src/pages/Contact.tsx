@@ -62,7 +62,7 @@ Message: ${formData.message}`;
     <div className="min-h-screen bg-dark pt-40 pb-16 relative overflow-hidden">
       <Seo
         title="Contact Ganga Pumps | Grundfos Distributor, Bengaluru"
-        description="Call or WhatsApp +91 99806 82495, or visit 57/6 Sajjepalya, Magadi Road, Bengaluru 560091, for Grundfos pump selection, best price and Karnataka delivery."
+        description="Call or WhatsApp +91 99860 82495, or visit 57/6 Sajjepalya, Magadi Road, Bengaluru 560091, for Grundfos pump selection, best price and Karnataka delivery."
         path="/contact"
         schema={[localBusinessSchema(), contactPageSchema, breadcrumbSchema([{ name: 'Contact', path: '/contact' }]), faqSchema(CONTACT_FAQS)]}
       />
@@ -83,7 +83,7 @@ Message: ${formData.message}`;
             Contact Ganga Electrical &amp; Hardwares
           </h1>
           <p className="speakable font-inter text-white text-base sm:text-lg max-w-3xl mx-auto">
-            Call or WhatsApp <a href="tel:+919980682495" className="text-accent font-semibold">+91 99806 82495</a>, Monday to
+            Call or WhatsApp <a href="tel:+919986082495" className="text-accent font-semibold">+91 99860 82495</a>, Monday to
             Saturday 9:00 AM to 7:30 PM, or visit us at 57/6, Opp N.P.K, Sajjepalya, Magadi Road, Bengaluru 560091. We
             reply within 1 hour during opening hours, give our best distributor price, and deliver the same day in
             Bengaluru or anywhere in Karnataka.
@@ -171,7 +171,7 @@ Message: ${formData.message}`;
                 <Phone size={24} className="text-accent mr-4 mt-1" />
                 <div>
                   <h3 className="font-semibold text-dark mb-1">Phone</h3>
- <p><a href="tel:+919980682495" className="hover:text-accent">+91 99806 82495</a> (call or WhatsApp)</p>
+ <p><a href="tel:+919986082495" className="hover:text-accent">+91 99860 82495</a> (call or WhatsApp)</p>
                   <p>Also: <a href={`tel:${BUSINESS.altPhone.replace(/-/g, '')}`} className="hover:text-accent">{BUSINESS.altPhoneDisplay}</a></p>
                 </div>
               </div>

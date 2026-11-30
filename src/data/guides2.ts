@@ -5,7 +5,7 @@ import type { Guide, GuideSection } from './guides';
 
 const UPDATED = '2026-11-29';
 
-const PHONE = '+91 99806 82495';
+const PHONE = '+91 99860 82495';
 
 const FAQ_BUY = {
   q: 'Where can I buy it in Bangalore?',
