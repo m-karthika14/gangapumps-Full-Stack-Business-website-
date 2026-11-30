@@ -23,12 +23,18 @@ const HomeHero = () => (
 
     <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-14 sm:pb-20 grid grid-cols-1 gap-12 lg:grid-cols-2 items-center">
       <div>
-        <p className="font-inter text-accent font-semibold tracking-wide mb-3">
-          Ganga Electrical &amp; Hardwares · Magadi Road, Bengaluru · Since {BUSINESS.foundingYear}
+        <p className="mb-6">
+          <span className="font-playfair text-accent text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight underline decoration-4 underline-offset-[10px]">
+            Ganga Electrical &amp; Hardwares
+          </span>
+          <span className="block mt-4 font-inter text-white text-xl sm:text-2xl font-semibold tracking-wide">
+            Bangalore, Karnataka
+            <span className="text-[#D9E3F0] font-normal text-base sm:text-lg"> · Since {BUSINESS.foundingYear}</span>
+          </span>
         </p>
         <h1
           id="hero-heading"
-          className="font-playfair text-white text-4xl sm:text-5xl font-bold leading-tight"
+          className="font-playfair text-white text-2xl sm:text-3xl font-bold leading-snug"
         >
           The right Grundfos pump for your home, delivered anywhere in Karnataka
         </h1>
