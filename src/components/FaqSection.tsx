@@ -10,7 +10,7 @@ const faqs: Array<{ question: string; answerText: string; answerJSX?: React.Reac
   {
     question: 'How do I buy a pump from Ganga Pumps?',
     answerText:
-      'Call or WhatsApp +91 99860 82495. We ask about your building and suggest the right Grundfos pump. After you confirm and pay, we deliver it to your site (delivery charges apply). Grundfos then sets the pressure on pressure boosters for free.',
+      'Call +91 98455 53322 or WhatsApp +91 99860 82495. We ask about your building and suggest the right Grundfos pump. After you confirm and pay, we deliver it to your site (delivery charges apply). Grundfos then sets the pressure on pressure boosters for free.',
   },
   {
     question: 'What details do you need to select a pressure pump?',
@@ -42,7 +42,7 @@ const faqs: Array<{ question: string; answerText: string; answerJSX?: React.Reac
   },
   {
     question: 'How fast do you reply to enquiries?',
-    answerText: 'Within 1 hour during opening hours (Monday to Saturday, 9:00 AM to 7:30 PM). Call or WhatsApp +91 99860 82495.',
+    answerText: 'Within 1 hour during opening hours (Monday to Saturday, 9:00 AM to 7:30 PM). Call +91 98455 53322 or WhatsApp +91 99860 82495.',
   },
   {
     question: 'Are your products under warranty?',
@@ -67,7 +67,7 @@ const faqs: Array<{ question: string; answerText: string; answerJSX?: React.Reac
   {
     question: 'Where can I get the best price on Grundfos pumps in Bangalore?',
     answerText:
-      'From an authorised Grundfos distributor. Ganga Electrical & Hardwares on Magadi Road, Bengaluru, buys directly from Grundfos. So you get genuine pumps at distributor prices, with the full Grundfos warranty. Call or WhatsApp +91 99860 82495 for our best price.',
+      'From an authorised Grundfos distributor. Ganga Electrical & Hardwares on Magadi Road, Bengaluru, buys directly from Grundfos. So you get genuine pumps at distributor prices, with the full Grundfos warranty. Call +91 98455 53322 or WhatsApp +91 99860 82495 for our best price.',
   },
   {
     question: 'Why are prices not shown on the website?',

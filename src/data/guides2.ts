@@ -5,11 +5,12 @@ import type { Guide, GuideSection } from './guides';
 
 const UPDATED = '2026-11-29';
 
-const PHONE = '+91 99860 82495';
+const PHONE = '+91 98455 53322';
+const WHATSAPP = '+91 99860 82495';
 
 const FAQ_BUY = {
   q: 'Where can I buy it in Bangalore?',
-  a: `From Ganga Electrical & Hardwares, an authorised Grundfos distributor on Magadi Road, Bengaluru. Call or WhatsApp ${PHONE}. We deliver the same day in Bengaluru and anywhere in Karnataka.`,
+  a: `From Ganga Electrical & Hardwares, an authorised Grundfos distributor on Magadi Road, Bengaluru. Call ${PHONE} or WhatsApp ${WHATSAPP}. We deliver the same day in Bengaluru and anywhere in Karnataka.`,
 };
 const FAQ_WARRANTY = {
   q: 'Does it come with a warranty?',
@@ -679,7 +680,7 @@ export const SUPPORT_PAGES: Guide[] = [
       },
       {
         q: 'What should I do if my pump has a problem?',
-        a: `Call or WhatsApp us on ${PHONE} with your invoice and the pump model. We will help you raise it with Grundfos. You can also call the Grundfos India toll-free number, 1800 102 2535, listed on the Grundfos India website.`,
+        a: `Call us on ${PHONE} or WhatsApp ${WHATSAPP} with your invoice and the pump model. We will help you raise it with Grundfos. You can also call the Grundfos India toll-free number, 1800 102 2535, listed on the Grundfos India website.`,
         points: ['Keep your invoice', 'Note the pump model from its label', 'Describe what the pump is doing (noise, not starting, low pressure)'],
       },
       {

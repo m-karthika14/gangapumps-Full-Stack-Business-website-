@@ -67,11 +67,11 @@ const Footer = () => {
             <p className="flex gap-2">
               <Phone size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />
               <a href={`tel:${BUSINESS.phone.replace(/-/g, '')}`} className="hover:underline">{BUSINESS.phoneDisplay}</a>
-              <span>(call or WhatsApp)</span>
+              <span>(call)</span>
             </p>
             <p className="pl-7">
               Also:{' '}
-              <a href={`tel:${BUSINESS.altPhone.replace(/-/g, '')}`} className="hover:underline">{BUSINESS.altPhoneDisplay}</a>
+              <a href={`tel:${BUSINESS.altPhone.replace(/-/g, '')}`} className="hover:underline">{BUSINESS.altPhoneDisplay}</a> (call or WhatsApp)
             </p>
             <p className="flex gap-2">
               <Mail size={18} className="text-accent shrink-0 mt-1" aria-hidden="true" />

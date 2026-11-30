@@ -7,7 +7,7 @@ const NotFound = () => (
   <div className="min-h-[60vh] flex items-center justify-center px-4 pt-32 pb-16">
     <Seo
       title="Page not found | Ganga Electrical & Hardwares"
-      description="This page does not exist. Browse all Grundfos pumps, use the pump selection form, or call +91 99860 82495 for help choosing a pump."
+      description="This page does not exist. Browse all Grundfos pumps, use the pump selection form, or call +91 98455 53322 for help choosing a pump."
       path="/404"
       noindex
     />

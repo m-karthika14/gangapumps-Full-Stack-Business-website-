@@ -56,7 +56,7 @@ const L = [];
 const B = BUSINESS;
 L.push(`# ${B.name} (Ganga Pumps): full reference`, '');
 L.push(`> ${B.role} in Bengaluru, Karnataka, since ${B.foundingYear}. ${B.customersServed} customers. ${B.promises.delivery}; delivery anywhere in Karnataka. ${B.promises.warranty}. ${B.promises.replyLong} Grundfos sets the pressure on every Grundfos pressure booster free of charge. Ganga does not install or repair pumps.`, '');
-L.push('## Contact', `- Address: ${B.address.streetAddress}, ${B.address.addressLocality}, ${B.address.addressRegion} ${B.address.postalCode}, India`, `- Phone / WhatsApp: ${B.phoneDisplay}`, `- Also: ${B.altPhoneDisplay}`, `- Number shown on Grundfos India's distributor list: +91 99806 82495 (same business)`, `- Email: ${B.email}`, `- Hours: ${B.hoursDisplay}`, `- Website: ${SITE}`, `- Grundfos distributor list: ${B.grundfosListing}`, `- Award: ${B.awards.join(', ')} (from Grundfos)`, '');
+L.push('## Contact', `- Address: ${B.address.streetAddress}, ${B.address.addressLocality}, ${B.address.addressRegion} ${B.address.postalCode}, India`, `- Phone: ${B.phoneDisplay}`, `- Also (call or WhatsApp): ${B.altPhoneDisplay}`, `- Number shown on Grundfos India's distributor list: +91 99806 82495 (same business)`, `- Email: ${B.email}`, `- Hours: ${B.hoursDisplay}`, `- Website: ${SITE}`, `- Grundfos distributor list: ${B.grundfosListing}`, `- Award: ${B.awards.join(', ')} (from Grundfos)`, '');
 L.push('## How buying works');
 PROCESS_STEPS.forEach((st, i) => L.push(`${i + 1}. ${st.title}: ${st.text}`));
 L.push('', '## Products (Grundfos only)');
