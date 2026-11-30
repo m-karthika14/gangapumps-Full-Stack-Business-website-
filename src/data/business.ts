@@ -6,12 +6,12 @@ export const SITE_URL = 'https://www.gangapumps.com';
 
 export const BUSINESS = {
   name: 'Ganga Electrical & Hardwares',
-  phone: '+91-9980682495',
-  phoneDisplay: '+91 99806 82495',
-  whatsapp: '919980682495',
-  // Second working line (owner, 2026-11-28). The main number above matches Grundfos India's distributor list.
-  altPhone: '+91-9986082495',
-  altPhoneDisplay: '+91 99860 82495',
+  phone: '+91-9986082495',
+  phoneDisplay: '+91 99860 82495',
+  whatsapp: '919986082495',
+  // Owner (2026-11-30): only these two numbers on the site. Main = call + WhatsApp; second = 98455 53322.
+  altPhone: '+91-9845553322',
+  altPhoneDisplay: '+91 98455 53322',
   foundingYear: 2006,
   customersServed: '10,000+',
   // Authorised Grundfos distributor for the Domestic Building Service (residential building)

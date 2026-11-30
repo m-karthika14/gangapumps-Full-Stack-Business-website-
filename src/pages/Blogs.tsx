@@ -25,7 +25,7 @@ const blogSchema = {
 
 const BLOG_FAQS = [
   { q: 'Who writes these guides?', a: 'The team at Ganga Electrical & Hardwares, an authorised Grundfos distributor in Bengaluru since 2006, based on the questions customers ask on pump-selection calls.' },
-  { q: 'Can you help me choose a pump after reading?', a: 'Yes. Call or WhatsApp +91 99806 82495, or send the pump selection form, and we recommend the right Grundfos model with our best price.' },
+  { q: 'Can you help me choose a pump after reading?', a: 'Yes. Call or WhatsApp +91 99860 82495, or send the pump selection form, and we recommend the right Grundfos model with our best price.' },
 ];
 
 const GROUPS: Array<{ id: string; title: string; intro: string; items: Guide[] }> = [
